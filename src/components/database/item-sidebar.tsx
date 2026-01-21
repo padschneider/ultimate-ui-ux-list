@@ -1,0 +1,126 @@
+import { useState, useEffect } from 'react';
+import { X, Trash2, Hash, Type, Calendar, CheckSquare, Link, List, ListChecks } from 'lucide-react';
+import { Sheet, SheetContent, SheetHeader } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { useDatabase } from '@/store/database-context';
+import { RichTextEditor } from './rich-text-editor';
+import { CellRenderer } from './cell-renderer';
+import type { DatabaseItem, PropertyType } from '@/types/database';
+
+const PROPERTY_TYPE_ICONS: Record<PropertyType, React.ReactNode> = {
+  text: <Type className="h-4 w-4 text-muted-foreground" />,
+  number: <Hash className="h-4 w-4 text-muted-foreground" />,
+  select: <List className="h-4 w-4 text-muted-foreground" />,
+  'multi-select': <ListChecks className="h-4 w-4 text-muted-foreground" />,
+  date: <Calendar className="h-4 w-4 text-muted-foreground" />,
+  checkbox: <CheckSquare className="h-4 w-4 text-muted-foreground" />,
+  url: <Link className="h-4 w-4 text-muted-foreground" />,
+};
+
+interface ItemSidebarProps {
+  item: DatabaseItem | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function ItemSidebar({ item, open, onOpenChange }: ItemSidebarProps) {
+  const { database, updateItem, updateItemProperty, deleteItem } = useDatabase();
+  const [name, setName] = useState(item?.name || '');
+
+  useEffect(() => {
+    setName(item?.name || '');
+  }, [item]);
+
+  if (!item) return null;
+
+  const handleNameChange = () => {
+    if (name && name !== item.name) {
+      updateItem(item.id, { name });
+    }
+  };
+
+  const handleContentChange = (content: string) => {
+    updateItem(item.id, { content });
+  };
+
+  const handleDelete = () => {
+    deleteItem(item.id);
+    onOpenChange(false);
+  };
+
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent className="w-full sm:max-w-xl p-0 flex flex-col">
+        <SheetHeader className="px-6 py-4 border-b flex-shrink-0">
+          <div className="flex items-center justify-between">
+            <Input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onBlur={handleNameChange}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleNameChange();
+              }}
+              className="text-xl font-semibold border-0 p-0 h-auto focus-visible:ring-0 shadow-none"
+              placeholder="Untitled"
+            />
+            <div className="flex items-center gap-1">
+              <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleDelete}>
+                <Trash2 className="h-4 w-4 text-destructive" />
+              </Button>
+              <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onOpenChange(false)}>
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </SheetHeader>
+
+        <ScrollArea className="flex-1">
+          <div className="px-6 py-4 space-y-6">
+            {/* Properties Section */}
+            <div className="space-y-3">
+              <h3 className="text-sm font-medium text-muted-foreground">Properties</h3>
+              <div className="space-y-2">
+                {database.properties.map((property) => (
+                  <div key={property.id} className="flex items-start gap-3">
+                    <div className="flex items-center gap-2 w-32 flex-shrink-0 pt-1">
+                      {PROPERTY_TYPE_ICONS[property.type]}
+                      <span className="text-sm text-muted-foreground truncate">{property.name}</span>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <CellRenderer
+                        property={property}
+                        value={item.properties[property.id]}
+                        onChange={(value) => updateItemProperty(item.id, property.id, value)}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Content Section */}
+            <div className="space-y-3">
+              <h3 className="text-sm font-medium text-muted-foreground">Content</h3>
+              <RichTextEditor
+                content={item.content}
+                onChange={handleContentChange}
+                placeholder="Add notes, details, or any additional information..."
+              />
+            </div>
+
+            {/* Metadata */}
+            <div className="text-xs text-muted-foreground space-y-1">
+              <p>Created: {new Date(item.createdAt).toLocaleString()}</p>
+              <p>Updated: {new Date(item.updatedAt).toLocaleString()}</p>
+            </div>
+          </div>
+        </ScrollArea>
+      </SheetContent>
+    </Sheet>
+  );
+}

@@ -1,0 +1,92 @@
+﻿Status,Select,Name,Priority,Target group,Platform,IMG.LY SDK Phase 1 Fixes
+,Usability,Consolidate Inspector bars,High,"Amateur, Professional",,No
+,Behavior,"undo/redo causes videos to reload, crashes sometimes",High,"Amateur, Professional",Android,No
+,Behavior,Dragging and dropping clips in the timeline doesn’t work.,High,"Amateur, Professional","Android, iOS",No
+,Usability,Tapping the Home icon in the upper left closes the editor without confirmation,High,"Amateur, Professional",iOS,No
+,Behavior,Timeline snapping is missing,High,"Amateur, Professional",Android,No
+,Behavior,Timeline stutters when two-finger pinch to change zoom level,High,"Amateur, Professional",Android,No
+,Discoverability,Page overview needs double-tap to open a page. Double-tap is not a common pattern on mobile,High,"Amateur, Professional","Android, iOS",No
+Done,Behavior,Undo affects the playhead position,High,"Amateur, Professional","Android, Web, iOS",No
+,Usability,Indicator in dock missing when filter/adjustments has been applied to a block,High,"Amateur, Professional","Android, iOS",No
+,Behavior,Canvas: selection corner handles are hard to drag; often recognized as edge drag,High,"Amateur, Professional","Android, iOS",No
+,Usability,Adjustments: no easy way to undo/reset most sliders to default values,High,"Amateur, Professional","Android, iOS",No
+,Aesthetics,Larger system font size breaks UI Layout,High,"Amateur, Professional","Android, iOS",No
+,Discoverability,Difference between video scene and normal scene is not apparent,High,Amateur,Web,No
+Done,Behavior,Dragging assets to timeline,High,"Amateur, Professional",Web,No
+,Usability,Asset Library “More” needs better label and maybe different count,High,"Amateur, Professional",Web,No
+Done,Discoverability,Missing Ellipsis Menus,High,Amateur,Web,No
+Done,Behavior,Multi-selection in timeline does not work,High,Professional,Web,No
+,Usability,Labels should have WCAG AA Contrast,High,"Amateur, Professional",Web,No
+Done,Usability,Fonts dropdown not searchable,High,Professional,Web,No
+,Discoverability,Tooltips missing for dock without labels,High,"Amateur, Professional",Web,No
+,Discoverability,Missing Context Menus,High,"Amateur, Professional",Web,No
+,Usability,Truncated labels are not helpful,High,"Amateur, Professional",Web,No
+Done,Behavior,Video timeline playhead position,High,"Amateur, Professional",Web,No
+Next,Behavior,Multi-editing on canvas,High,Professional,Web,No
+Done,Usability,Missing Keyboard Shortcuts,High,Professional,Web,Yes
+,Discoverability,Animation Options hard to discover,High,Amateur,Web,No
+,Discoverability,Asset Library “More” is hard to see,High,"Amateur, Professional",Web,Yes
+,Behavior,Dragging between foreground and background in the timeline doesn’t work,High,"Amateur, Professional","Android, Web, iOS",No
+Done,Usability,Tooltips delay shorter,High,"Amateur, Professional",Web,No
+,Usability,Action is in a different part of the UI than the result,High,Amateur,Web,No
+,Behavior,Preview mode seems unreliable,High,"Amateur, Professional",Web,No
+,Behavior,Undo with cmd+Z keyboard shortcut while editing text doesn’t work,Medium,Professional,Web,No
+,Aesthetics,Blue in navigation bar is inconsistent,Medium,"Amateur, Professional",iOS,No
+,Usability,Text editing does not feel native,Medium,"Amateur, Professional",Android,No
+,Discoverability,Dock contains too many items to work with horizontal scrolling,Medium,"Amateur, Professional","Android, iOS",No
+,Aesthetics,Adjustments panel is bland with just a set of sliders,Medium,"Amateur, Professional","Android, iOS",No
+,Discoverability,Context menu missing,Medium,"Amateur, Professional","Android, iOS",No
+,Behavior,High latency; Doesn’t feel snappy,Medium,"Amateur, Professional","Android, iOS",No
+,Aesthetics,Doesn’t show audio waveforms yet,Medium,"Amateur, Professional",Android,No
+,Discoverability,"Some of the dock actions (split, clip) only make sense when the timeline is visible",Medium,Amateur,"Android, iOS",No
+,Discoverability,Page overview should allow drag-and-drop to reorder,Medium,"Amateur, Professional",Android,No
+,Usability,"Line height, paragraph spacing and letter spacing don’t provide any orientation, so it’s hard to set the same value to two different text boxes",Medium,Professional,"Android, iOS",No
+,Usability,Chevron should be a Done button,Medium,Amateur,"Android, iOS",No
+,Usability,Timeline is too complex for basic video editing,Medium,Amateur,"Android, iOS",No
+,Usability,"Opacity slider gives no feedback, making it hard to set the same value to two different blocks",Medium,Professional,"Android, iOS",No
+,Behavior,Page swiping needs to react more fine-grained to velocity (should feel like in the Photos app),Medium,"Amateur, Professional",iOS,No
+,Usability,Slider for paragraph spacing doesn’t snap to 0 (it’s impossible to get the default spacing back),Medium,Professional,"Android, iOS",No
+,Usability,Asset Library needs more diverse item appearances,Medium,Amateur,Web,No
+Done,Behavior,Grouping blocks doesn’t work in video scenes,Medium,Professional,"Android, Web, iOS",No
+Next,Discoverability,Pasting from system clipboard doesn’t work,Medium,"Amateur, Professional","Android, Web, iOS",No
+Next,Behavior,Video timeline playback keyboard shortcut not working consistently,Medium,Professional,Web,No
+,Usability,Text Inspector: Slider for letter spacing doesn’t snap to 0 (it’s impossible to get the font’s default spacing back),Medium,Professional,"Android, iOS",No
+Done,Behavior,Animations are not previewed,Medium,"Amateur, Professional",Web,No
+Next,Behavior,Escape should always exit a mode (e.g. Crop mode),Medium,Professional,Web,No
+Next,Usability,Page orientation button looks like a lock,Medium,"Amateur, Professional",Web,No
+Done,Aesthetics,Canvas jumps on expand / collapse sidebar,Medium,"Amateur, Professional",Web,No
+Next,Usability,Option-drag should duplicate,Medium,Professional,Web,No
+Next,Behavior,Inspector text input behavior does not meet expectations,Medium,Professional,Web,No
+Next,Behavior,Asset library drag and drop always centered on canvas and the size is unpredictable,Medium,"Amateur, Professional",Web,No
+,Usability,“Background” button in timeline is not explicit enough,Medium,"Amateur, Professional",Web,No
+,Usability,better contextual positioning of page options,Low,"Amateur, Professional",Web,No
+,Usability,Improve timeline drag and drop,Low,"Amateur, Professional",Web,No
+,Behavior,Different Dock Hover,Low,"Amateur, Professional",Web,No
+,Behavior,Timeline should be dismissed with an interactive drag,Low,"Amateur, Professional","Android, iOS",No
+,Aesthetics,Timeline should not show a horizontal scrollbar,Low,"Amateur, Professional",Android,No
+,Behavior,Page overview would be easier to understand with a zoom transition,Low,Amateur,"Android, iOS",No
+,Behavior,Reorder screen: Long-press takes too long to activate,Low,"Amateur, Professional",iOS,No
+,Discoverability,Canvas menu: all options could be shown at once (like on Android),Low,"Amateur, Professional",iOS,No
+,Discoverability,Add Audio button in timeline should be sticky (like on Android),Low,Amateur,iOS,No
+Next,Behavior,Allow Shift key to keep line horizontal or vertical,Low,Professional,Web,No
+Done,Usability,Color Palette: Hex codes should be accepted with or without #,Low,Professional,Web,No
+,Usability,Display canvas rulers and allow adding guides,Low,Professional,Web,No
+Done,Usability,CMD + Click should immediately select the deepest item in the hierarchy,Low,Professional,Web,No
+,Discoverability,Color palette should allow adding custom colors manually,Low,Professional,Web,No
+,Usability,"The Document label can be double-clicked, but renaming doesn’t stick",Low,"Amateur, Professional",Web,No
+Next,,Text Style switching Web and Mobile,,,"Android, Web, iOS",No
+Next,,Colorpicker default to CMYK as an option,,,,No
+Next,,Reducing complexity in the video timeline,,,,No
+Next,,X-Y Axis Controls,,,,No
+Next,,Slider with Number Input,,,,No
+Next,,Text Font Picker/Chooser,,,,No
+Next,,Core UI Components,,,,No
+Next,,Inspector Bar Consolidation,,,,No
+Next,,Updated Color/Fill Panel,,,,No
+Next,,Layer Thumbnails,,,,No
+Next,,UI for Shape Selection,,,,No
+Next,,Crop UI Enhancements,,,,No
+Next,,Tabs for Panels,,,,No
+Next,,Text Editing UI Enhancements,,,,No
+Next,,Color Gradients,,,,No
+Next,,Toggle Switches & Steppers,,,,No
