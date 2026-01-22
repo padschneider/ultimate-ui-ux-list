@@ -338,11 +338,55 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
 
   // Item operations with optimistic updates
   const addItem = useCallback((name = 'Untitled') => {
+    // Pre-populate properties based on active view's filters so the new item
+    // matches the current filter criteria and remains visible
+    const initialProperties: Record<string, unknown> = {};
+
+    if (database) {
+      const currentView = database.views.find(v => v.id === database.activeViewId) || database.views[0];
+      const filters = currentView?.filters || [];
+
+      for (const filter of filters) {
+        const property = database.properties.find(p => p.id === filter.propertyId);
+        if (!property) continue;
+
+        switch (filter.operator) {
+          case 'equals':
+            // Set the property to the exact filter value
+            initialProperties[filter.propertyId] = filter.value;
+            break;
+          case 'contains':
+            // For multi-select, add the value to an array
+            if (property.type === 'multi-select') {
+              const existing = initialProperties[filter.propertyId];
+              if (Array.isArray(existing)) {
+                if (!existing.includes(filter.value)) {
+                  existing.push(filter.value);
+                }
+              } else {
+                initialProperties[filter.propertyId] = [filter.value];
+              }
+            } else if (property.type === 'select') {
+              // For select, set to the filter value
+              initialProperties[filter.propertyId] = filter.value;
+            }
+            // For text fields, we can't guarantee the value will contain the search term
+            break;
+          case 'is_not_empty':
+            // For checkbox, set to true; for others, we can't set a meaningful default
+            if (property.type === 'checkbox') {
+              initialProperties[filter.propertyId] = true;
+            }
+            break;
+        }
+      }
+    }
+
     const newItem: DatabaseItem = {
       id: uuidv4(),
       name,
       content: '',
-      properties: {},
+      properties: initialProperties,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -359,7 +403,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     }
 
     return newItem;
-  }, [databaseId]);
+  }, [databaseId, database]);
 
   const updateItem = useCallback((id: string, updates: Partial<DatabaseItem>) => {
     // Optimistic update
