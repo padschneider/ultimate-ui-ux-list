@@ -184,9 +184,19 @@ export function ViewControls() {
           <div className="flex items-center gap-1 ml-2">
             {database.filters.map((filter, index) => {
               const property = database.properties.find((p) => p.id === filter.propertyId);
+              const operatorLabel = FILTER_OPERATORS.find((op) => op.value === filter.operator)?.label?.toLowerCase() || filter.operator;
+              const needsValue = !['is_empty', 'is_not_empty'].includes(filter.operator);
+
+              // Get display value for select/multi-select properties
+              let displayValue = filter.value as string;
+              if (needsValue && (property?.type === 'select' || property?.type === 'multi-select')) {
+                const option = property.options?.find((o) => o.id === filter.value);
+                displayValue = option?.label || (filter.value as string);
+              }
+
               return (
                 <Badge key={`filter-${index}`} variant="secondary" className="gap-1 pr-1">
-                  {property?.name}: {filter.operator.replace('_', ' ')}
+                  {property?.name} {operatorLabel}{needsValue && displayValue ? ` "${displayValue}"` : ''}
                   <Button
                     variant="ghost"
                     size="icon"
@@ -216,7 +226,7 @@ export function ViewControls() {
             })}
             {database.groupBy && (
               <Badge variant="secondary" className="gap-1 pr-1">
-                Grouped: {database.properties.find((p) => p.id === database.groupBy?.propertyId)?.name}
+                Grouped by {database.properties.find((p) => p.id === database.groupBy?.propertyId)?.name}
                 <Button
                   variant="ghost"
                   size="icon"
