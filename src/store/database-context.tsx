@@ -1,124 +1,15 @@
-import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import type { Database, DatabaseItem, DatabaseView, Property, PropertyType, FilterCondition, SortCondition, GroupCondition, SelectOption } from '@/types/database';
 import { PROPERTY_COLORS } from '@/types/database';
 import { createImportedDatabase } from '@/data/imported-database';
-
-const STORAGE_KEY = 'notion-database';
-const API_URL = '/api/database';
-const SAVE_DEBOUNCE_MS = 500;
-
-function serializeDatabase(db: Database): string {
-  return JSON.stringify(db, (_key, value) => {
-    if (value instanceof Date) {
-      return { __type: 'Date', value: value.toISOString() };
-    }
-    return value;
-  }, 2);
-}
-
-function deserializeDatabase(json: string): Database {
-  return JSON.parse(json, (_key, value) => {
-    if (value && typeof value === 'object' && value.__type === 'Date') {
-      return new Date(value.value);
-    }
-    return value;
-  });
-}
-
-// Migration function to upgrade old database format to new views format
-function migrateDatabase(db: Database): Database {
-  // Ensure columnWidths exists
-  if (!db.columnWidths) {
-    db.columnWidths = {};
-  }
-
-  // Get default column order from properties
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const legacyColumnOrder = (db as any).columnOrder || ['name', ...db.properties.map(p => p.id)];
-
-  // Migrate to views if not present
-  if (!db.views || db.views.length === 0) {
-    // Create default view from existing root-level settings
-    const defaultView: DatabaseView = {
-      id: crypto.randomUUID(),
-      name: 'All Items',
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      filters: (db as any).filters || [],
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      sorts: (db as any).sorts || [],
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      groupBy: (db as any).groupBy || null,
-      columnOrder: legacyColumnOrder,
-    };
-    db.views = [defaultView];
-    db.activeViewId = defaultView.id;
-  } else {
-    // Migrate existing views that don't have columnOrder
-    db.views = db.views.map(view => {
-      if (!view.columnOrder) {
-        return { ...view, columnOrder: legacyColumnOrder };
-      }
-      return view;
-    });
-  }
-
-  // Ensure activeViewId points to a valid view
-  if (!db.views.find(v => v.id === db.activeViewId)) {
-    db.activeViewId = db.views[0].id;
-  }
-
-  return db;
-}
-
-// localStorage functions (cache for offline/production)
-function saveToStorage(db: Database): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, serializeDatabase(db));
-  } catch (e) {
-    console.error('Failed to save database to localStorage:', e);
-  }
-}
-
-// API functions (for dev server - saves to file)
-async function loadFromApi(): Promise<Database | null> {
-  try {
-    const res = await fetch(API_URL);
-    if (res.ok) {
-      const text = await res.text();
-      return migrateDatabase(deserializeDatabase(text));
-    }
-  } catch {
-    // API not available (production build)
-  }
-  return null;
-}
-
-async function saveToApi(db: Database): Promise<boolean> {
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: serializeDatabase(db),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
-
-async function deleteFromApi(): Promise<boolean> {
-  try {
-    const res = await fetch(API_URL, { method: 'DELETE' });
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
+import { supabase, type DbItem, type DbProperty, type DbView, type DbDatabase } from '@/lib/supabase';
+import { databaseService } from '@/services/database-service';
 
 interface DatabaseContextType {
   database: Database;
   searchQuery: string;
+  isLoading: boolean;
   // Item operations
   addItem: (name?: string) => DatabaseItem;
   updateItem: (id: string, updates: Partial<DatabaseItem>) => void;
@@ -164,47 +55,258 @@ interface DatabaseContextType {
 const DatabaseContext = createContext<DatabaseContextType | null>(null);
 
 export function DatabaseProvider({ children }: { children: ReactNode }) {
-  const [database, setDatabase] = useState<Database>(createImportedDatabase);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [database, setDatabase] = useState<Database | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [databaseId, setDatabaseId] = useState<string | null>(null);
 
-  // Load from API (JSON file) on mount - this is the source of truth
+  // Load database from Supabase on mount
   useEffect(() => {
-    loadFromApi().then(data => {
-      if (data) {
-        setDatabase(data);
-        saveToStorage(data); // Sync to localStorage
+    async function loadDatabase() {
+      setIsLoading(true);
+      try {
+        // Try to get existing database
+        let db = await databaseService.getFirstDatabase();
+
+        if (!db) {
+          // No database exists, seed with initial data
+          console.log('No database found, seeding with initial data...');
+          const initialData = createImportedDatabase();
+          const newId = await databaseService.createDatabase(initialData);
+          if (newId) {
+            db = await databaseService.getDatabase(newId);
+          }
+        }
+
+        if (db) {
+          setDatabase(db);
+          setDatabaseId(db.id);
+        }
+      } catch (error) {
+        console.error('Failed to load database:', error);
+      } finally {
+        setIsLoading(false);
       }
-      setIsLoaded(true);
-    });
+    }
+
+    loadDatabase();
   }, []);
 
-  // Auto-save to localStorage and API (debounced) on every change
+  // Set up realtime subscriptions
   useEffect(() => {
-    // Skip saving until initial load completes
-    if (!isLoaded) {
-      return;
-    }
+    if (!databaseId) return;
 
-    // Always save to localStorage immediately
-    saveToStorage(database);
-
-    // Debounce API saves to avoid excessive file writes during rapid changes
-    if (saveTimeoutRef.current) {
-      clearTimeout(saveTimeoutRef.current);
-    }
-    saveTimeoutRef.current = setTimeout(() => {
-      saveToApi(database);
-    }, SAVE_DEBOUNCE_MS);
+    const channel = supabase.channel(`database:${databaseId}`)
+      // Items changes
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'items', filter: `database_id=eq.${databaseId}` },
+        (payload) => {
+          const newItem = payload.new as DbItem;
+          setDatabase(prev => {
+            if (!prev) return prev;
+            // Check if item already exists (from our own optimistic update)
+            if (prev.items.some(i => i.id === newItem.id)) return prev;
+            return {
+              ...prev,
+              items: [...prev.items, {
+                id: newItem.id,
+                name: newItem.name,
+                content: newItem.content ?? '',
+                properties: (newItem.properties ?? {}) as Record<string, unknown>,
+                createdAt: new Date(newItem.created_at),
+                updatedAt: new Date(newItem.updated_at),
+              }],
+            };
+          });
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'items', filter: `database_id=eq.${databaseId}` },
+        (payload) => {
+          const updated = payload.new as DbItem;
+          setDatabase(prev => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              items: prev.items.map(item =>
+                item.id === updated.id
+                  ? {
+                      id: updated.id,
+                      name: updated.name,
+                      content: updated.content ?? '',
+                      properties: (updated.properties ?? {}) as Record<string, unknown>,
+                      createdAt: new Date(updated.created_at),
+                      updatedAt: new Date(updated.updated_at),
+                    }
+                  : item
+              ),
+            };
+          });
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'DELETE', schema: 'public', table: 'items', filter: `database_id=eq.${databaseId}` },
+        (payload) => {
+          const deleted = payload.old as { id: string };
+          setDatabase(prev => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              items: prev.items.filter(item => item.id !== deleted.id),
+            };
+          });
+        }
+      )
+      // Properties changes
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'properties', filter: `database_id=eq.${databaseId}` },
+        (payload) => {
+          const newProp = payload.new as DbProperty;
+          setDatabase(prev => {
+            if (!prev) return prev;
+            if (prev.properties.some(p => p.id === newProp.id)) return prev;
+            return {
+              ...prev,
+              properties: [...prev.properties, {
+                id: newProp.id,
+                name: newProp.name,
+                type: newProp.type as PropertyType,
+                options: (newProp.options ?? []) as SelectOption[],
+              }],
+            };
+          });
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'properties', filter: `database_id=eq.${databaseId}` },
+        (payload) => {
+          const updated = payload.new as DbProperty;
+          setDatabase(prev => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              properties: prev.properties.map(prop =>
+                prop.id === updated.id
+                  ? {
+                      id: updated.id,
+                      name: updated.name,
+                      type: updated.type as PropertyType,
+                      options: (updated.options ?? []) as SelectOption[],
+                    }
+                  : prop
+              ),
+            };
+          });
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'DELETE', schema: 'public', table: 'properties', filter: `database_id=eq.${databaseId}` },
+        (payload) => {
+          const deleted = payload.old as { id: string };
+          setDatabase(prev => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              properties: prev.properties.filter(prop => prop.id !== deleted.id),
+            };
+          });
+        }
+      )
+      // Views changes
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'views', filter: `database_id=eq.${databaseId}` },
+        (payload) => {
+          const newView = payload.new as DbView;
+          setDatabase(prev => {
+            if (!prev) return prev;
+            if (prev.views.some(v => v.id === newView.id)) return prev;
+            return {
+              ...prev,
+              views: [...prev.views, {
+                id: newView.id,
+                name: newView.name,
+                filters: (newView.filters ?? []) as FilterCondition[],
+                sorts: (newView.sorts ?? []) as SortCondition[],
+                groupBy: newView.group_by as GroupCondition | null,
+                columnOrder: newView.column_order ?? [],
+              }],
+            };
+          });
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'views', filter: `database_id=eq.${databaseId}` },
+        (payload) => {
+          const updated = payload.new as DbView;
+          setDatabase(prev => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              views: prev.views.map(view =>
+                view.id === updated.id
+                  ? {
+                      id: updated.id,
+                      name: updated.name,
+                      filters: (updated.filters ?? []) as FilterCondition[],
+                      sorts: (updated.sorts ?? []) as SortCondition[],
+                      groupBy: updated.group_by as GroupCondition | null,
+                      columnOrder: updated.column_order ?? [],
+                    }
+                  : view
+              ),
+            };
+          });
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'DELETE', schema: 'public', table: 'views', filter: `database_id=eq.${databaseId}` },
+        (payload) => {
+          const deleted = payload.old as { id: string };
+          setDatabase(prev => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              views: prev.views.filter(view => view.id !== deleted.id),
+            };
+          });
+        }
+      )
+      // Database metadata changes
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'databases', filter: `id=eq.${databaseId}` },
+        (payload) => {
+          const updated = payload.new as DbDatabase;
+          setDatabase(prev => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              name: updated.name,
+              description: updated.description ?? '',
+              nameColumnLabel: updated.name_column_label ?? 'Name',
+              columnWidths: (updated.column_widths ?? {}) as Record<string, number>,
+              activeViewId: updated.active_view_id ?? prev.activeViewId,
+            };
+          });
+        }
+      )
+      .subscribe();
 
     return () => {
-      if (saveTimeoutRef.current) {
-        clearTimeout(saveTimeoutRef.current);
-      }
+      supabase.removeChannel(channel);
     };
-  }, [database, isLoaded]);
+  }, [databaseId]);
 
+  // Item operations with optimistic updates
   const addItem = useCallback((name = 'Untitled') => {
     const newItem: DatabaseItem = {
       id: uuidv4(),
@@ -214,42 +316,76 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       createdAt: new Date(),
       updatedAt: new Date(),
     };
-    setDatabase(prev => ({
-      ...prev,
-      items: [...prev.items, newItem],
-    }));
+
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return { ...prev, items: [...prev.items, newItem] };
+    });
+
+    // Persist to Supabase
+    if (databaseId) {
+      databaseService.createItem(databaseId, newItem);
+    }
+
     return newItem;
-  }, []);
+  }, [databaseId]);
 
   const updateItem = useCallback((id: string, updates: Partial<DatabaseItem>) => {
-    setDatabase(prev => ({
-      ...prev,
-      items: prev.items.map(item =>
-        item.id === id ? { ...item, ...updates, updatedAt: new Date() } : item
-      ),
-    }));
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        items: prev.items.map(item =>
+          item.id === id ? { ...item, ...updates, updatedAt: new Date() } : item
+        ),
+      };
+    });
+
+    // Persist to Supabase
+    databaseService.updateItem(id, updates);
   }, []);
 
   const deleteItem = useCallback((id: string) => {
-    setDatabase(prev => ({
-      ...prev,
-      items: prev.items.filter(item => item.id !== id),
-    }));
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return { ...prev, items: prev.items.filter(item => item.id !== id) };
+    });
+
+    // Persist to Supabase
+    databaseService.deleteItem(id);
   }, []);
 
   const updateItemProperty = useCallback((itemId: string, propertyId: string, value: unknown) => {
-    setDatabase(prev => ({
-      ...prev,
-      items: prev.items.map(item =>
-        item.id === itemId
-          ? {
-              ...item,
-              properties: { ...item.properties, [propertyId]: value },
-              updatedAt: new Date(),
-            }
-          : item
-      ),
-    }));
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        items: prev.items.map(item =>
+          item.id === itemId
+            ? {
+                ...item,
+                properties: { ...item.properties, [propertyId]: value },
+                updatedAt: new Date(),
+              }
+            : item
+        ),
+      };
+    });
+
+    // Persist - need to fetch current item properties and update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const item = prev.items.find(i => i.id === itemId);
+      if (item) {
+        const newProperties = { ...item.properties, [propertyId]: value };
+        databaseService.updateItem(itemId, { properties: newProperties });
+      }
+      return prev;
+    });
   }, []);
 
   const addProperty = useCallback((name: string, type: PropertyType) => {
@@ -259,45 +395,92 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       type,
       options: type === 'select' || type === 'multi-select' ? [] : undefined,
     };
-    setDatabase(prev => ({
-      ...prev,
-      properties: [...prev.properties, newProperty],
-      // Add new property to all views' columnOrder
-      views: prev.views.map(view => ({
-        ...view,
-        columnOrder: [...view.columnOrder, newProperty.id],
-      })),
-    }));
+
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        properties: [...prev.properties, newProperty],
+        views: prev.views.map(view => ({
+          ...view,
+          columnOrder: [...view.columnOrder, newProperty.id],
+        })),
+      };
+    });
+
+    // Persist to Supabase
+    if (databaseId) {
+      setDatabase(prev => {
+        if (!prev) return prev;
+        databaseService.createProperty(databaseId, newProperty, prev.properties.length);
+        // Also update views with new column order
+        prev.views.forEach(view => {
+          databaseService.updateView(view.id, { columnOrder: [...view.columnOrder, newProperty.id] });
+        });
+        return prev;
+      });
+    }
+
     return newProperty;
-  }, []);
+  }, [databaseId]);
 
   const updateProperty = useCallback((id: string, updates: Partial<Property>) => {
-    setDatabase(prev => ({
-      ...prev,
-      properties: prev.properties.map(prop =>
-        prop.id === id ? { ...prop, ...updates } : prop
-      ),
-    }));
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        properties: prev.properties.map(prop =>
+          prop.id === id ? { ...prop, ...updates } : prop
+        ),
+      };
+    });
+
+    // Persist to Supabase
+    databaseService.updateProperty(id, updates);
   }, []);
 
   const deleteProperty = useCallback((id: string) => {
-    setDatabase(prev => ({
-      ...prev,
-      properties: prev.properties.filter(prop => prop.id !== id),
-      items: prev.items.map(item => {
-        const { [id]: _, ...restProperties } = item.properties;
-        return { ...item, properties: restProperties };
-      }),
-      // Clean up filters/sorts/groupBy/columnOrder from ALL views
-      views: prev.views.map(view => ({
-        ...view,
-        columnOrder: view.columnOrder.filter(colId => colId !== id),
-        filters: view.filters.filter(f => f.propertyId !== id),
-        sorts: view.sorts.filter(s => s.propertyId !== id),
-        groupBy: view.groupBy?.propertyId === id ? null : view.groupBy,
-      })),
-    }));
-  }, []);
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        properties: prev.properties.filter(prop => prop.id !== id),
+        items: prev.items.map(item => {
+          const { [id]: _, ...restProperties } = item.properties;
+          return { ...item, properties: restProperties };
+        }),
+        views: prev.views.map(view => ({
+          ...view,
+          columnOrder: view.columnOrder.filter(colId => colId !== id),
+          filters: view.filters.filter(f => f.propertyId !== id),
+          sorts: view.sorts.filter(s => s.propertyId !== id),
+          groupBy: view.groupBy?.propertyId === id ? null : view.groupBy,
+        })),
+      };
+    });
+
+    // Persist to Supabase
+    if (databaseId) {
+      databaseService.deleteProperty(id);
+      databaseService.removePropertyFromAllItems(databaseId, id);
+      // Update views
+      setDatabase(prev => {
+        if (!prev) return prev;
+        prev.views.forEach(view => {
+          databaseService.updateView(view.id, {
+            columnOrder: view.columnOrder.filter(colId => colId !== id),
+            filters: view.filters.filter(f => f.propertyId !== id),
+            sorts: view.sorts.filter(s => s.propertyId !== id),
+            groupBy: view.groupBy?.propertyId === id ? null : view.groupBy,
+          });
+        });
+        return prev;
+      });
+    }
+  }, [databaseId]);
 
   const addSelectOption = useCallback((propertyId: string, label: string) => {
     const newOption: SelectOption = {
@@ -305,154 +488,324 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       label,
       color: PROPERTY_COLORS[Math.floor(Math.random() * PROPERTY_COLORS.length)].value,
     };
-    setDatabase(prev => ({
-      ...prev,
-      properties: prev.properties.map(prop =>
-        prop.id === propertyId
-          ? { ...prop, options: [...(prop.options || []), newOption] }
-          : prop
-      ),
-    }));
+
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const property = prev.properties.find(p => p.id === propertyId);
+      if (!property) return prev;
+
+      const updatedOptions = [...(property.options || []), newOption];
+
+      // Also persist
+      databaseService.updateProperty(propertyId, { options: updatedOptions });
+
+      return {
+        ...prev,
+        properties: prev.properties.map(prop =>
+          prop.id === propertyId
+            ? { ...prop, options: updatedOptions }
+            : prop
+        ),
+      };
+    });
   }, []);
 
   const removeSelectOption = useCallback((propertyId: string, optionId: string) => {
-    setDatabase(prev => ({
-      ...prev,
-      properties: prev.properties.map(prop =>
-        prop.id === propertyId
-          ? { ...prop, options: prop.options?.filter(o => o.id !== optionId) }
-          : prop
-      ),
-      items: prev.items.map(item => {
-        const value = item.properties[propertyId];
-        if (Array.isArray(value)) {
-          return {
-            ...item,
-            properties: {
-              ...item.properties,
-              [propertyId]: value.filter(v => v !== optionId),
-            },
-          };
-        } else if (value === optionId) {
-          const { [propertyId]: _, ...restProperties } = item.properties;
-          return { ...item, properties: restProperties };
-        }
-        return item;
-      }),
-    }));
-  }, []);
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const property = prev.properties.find(p => p.id === propertyId);
+      if (!property) return prev;
+
+      const updatedOptions = property.options?.filter(o => o.id !== optionId) || [];
+
+      // Persist property update
+      databaseService.updateProperty(propertyId, { options: updatedOptions });
+
+      // Also update items
+      if (databaseId) {
+        databaseService.removeSelectOptionFromItems(databaseId, propertyId, optionId);
+      }
+
+      return {
+        ...prev,
+        properties: prev.properties.map(prop =>
+          prop.id === propertyId
+            ? { ...prop, options: updatedOptions }
+            : prop
+        ),
+        items: prev.items.map(item => {
+          const value = item.properties[propertyId];
+          if (Array.isArray(value)) {
+            return {
+              ...item,
+              properties: {
+                ...item.properties,
+                [propertyId]: value.filter(v => v !== optionId),
+              },
+            };
+          } else if (value === optionId) {
+            const { [propertyId]: _, ...restProperties } = item.properties;
+            return { ...item, properties: restProperties };
+          }
+          return item;
+        }),
+      };
+    });
+  }, [databaseId]);
 
   const updateSelectOption = useCallback((propertyId: string, optionId: string, label: string) => {
-    setDatabase(prev => ({
-      ...prev,
-      properties: prev.properties.map(prop =>
-        prop.id === propertyId
-          ? {
-              ...prop,
-              options: prop.options?.map(o =>
-                o.id === optionId ? { ...o, label } : o
-              ),
-            }
-          : prop
-      ),
-    }));
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const property = prev.properties.find(p => p.id === propertyId);
+      if (!property) return prev;
+
+      const updatedOptions = property.options?.map(o =>
+        o.id === optionId ? { ...o, label } : o
+      ) || [];
+
+      // Persist
+      databaseService.updateProperty(propertyId, { options: updatedOptions });
+
+      return {
+        ...prev,
+        properties: prev.properties.map(prop =>
+          prop.id === propertyId
+            ? { ...prop, options: updatedOptions }
+            : prop
+        ),
+      };
+    });
   }, []);
 
   const reorderColumns = useCallback((fromIndex: number, toIndex: number) => {
     setDatabase(prev => {
+      if (!prev) return prev;
+      const activeView = prev.views.find(v => v.id === prev.activeViewId);
+      if (!activeView) return prev;
+
+      const newOrder = [...activeView.columnOrder];
+      const [moved] = newOrder.splice(fromIndex, 1);
+      newOrder.splice(toIndex, 0, moved);
+
+      // Persist
+      databaseService.updateView(activeView.id, { columnOrder: newOrder });
+
       return {
         ...prev,
-        views: prev.views.map(view => {
-          if (view.id !== prev.activeViewId) return view;
-          const newOrder = [...view.columnOrder];
-          const [moved] = newOrder.splice(fromIndex, 1);
-          newOrder.splice(toIndex, 0, moved);
-          return { ...view, columnOrder: newOrder };
-        }),
+        views: prev.views.map(view =>
+          view.id === prev.activeViewId ? { ...view, columnOrder: newOrder } : view
+        ),
       };
     });
   }, []);
 
   const setDatabaseName = useCallback((name: string) => {
-    setDatabase(prev => ({ ...prev, name }));
-  }, []);
+    setDatabase(prev => {
+      if (!prev) return prev;
+      if (databaseId) {
+        databaseService.updateDatabaseMeta(databaseId, { name });
+      }
+      return { ...prev, name };
+    });
+  }, [databaseId]);
 
   const setDatabaseDescription = useCallback((description: string) => {
-    setDatabase(prev => ({ ...prev, description }));
-  }, []);
+    setDatabase(prev => {
+      if (!prev) return prev;
+      if (databaseId) {
+        databaseService.updateDatabaseMeta(databaseId, { description });
+      }
+      return { ...prev, description };
+    });
+  }, [databaseId]);
 
   const setNameColumnLabel = useCallback((label: string) => {
-    setDatabase(prev => ({ ...prev, nameColumnLabel: label }));
-  }, []);
+    setDatabase(prev => {
+      if (!prev) return prev;
+      if (databaseId) {
+        databaseService.updateDatabaseMeta(databaseId, { nameColumnLabel: label });
+      }
+      return { ...prev, nameColumnLabel: label };
+    });
+  }, [databaseId]);
 
   const setColumnWidth = useCallback((columnId: string, width: number) => {
-    setDatabase(prev => ({
-      ...prev,
-      columnWidths: { ...prev.columnWidths, [columnId]: width },
-    }));
-  }, []);
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const newWidths = { ...prev.columnWidths, [columnId]: width };
+      if (databaseId) {
+        databaseService.updateDatabaseMeta(databaseId, { columnWidths: newWidths });
+      }
+      return { ...prev, columnWidths: newWidths };
+    });
+  }, [databaseId]);
 
-  const resetToDefault = useCallback(() => {
-    localStorage.removeItem(STORAGE_KEY);
-    deleteFromApi();
-    setDatabase(createImportedDatabase());
-  }, []);
+  const resetToDefault = useCallback(async () => {
+    if (!databaseId) return;
+
+    // Delete all items, properties, views from current database
+    const { data: items } = await supabase.from('items').select('id').eq('database_id', databaseId);
+    const { data: properties } = await supabase.from('properties').select('id').eq('database_id', databaseId);
+    const { data: views } = await supabase.from('views').select('id').eq('database_id', databaseId);
+
+    if (items) await Promise.all(items.map(i => supabase.from('items').delete().eq('id', i.id)));
+    if (properties) await Promise.all(properties.map(p => supabase.from('properties').delete().eq('id', p.id)));
+    if (views) await Promise.all(views.map(v => supabase.from('views').delete().eq('id', v.id)));
+
+    // Re-seed with initial data
+    const initialData = createImportedDatabase();
+
+    // Insert new data
+    if (initialData.properties.length > 0) {
+      await supabase.from('properties').insert(
+        initialData.properties.map((p, i) => ({
+          id: p.id,
+          database_id: databaseId,
+          name: p.name,
+          type: p.type,
+          options: p.options ?? [],
+          position: i,
+        }))
+      );
+    }
+
+    if (initialData.items.length > 0) {
+      await supabase.from('items').insert(
+        initialData.items.map(item => ({
+          id: item.id,
+          database_id: databaseId,
+          name: item.name,
+          content: item.content,
+          properties: item.properties,
+        }))
+      );
+    }
+
+    if (initialData.views.length > 0) {
+      await supabase.from('views').insert(
+        initialData.views.map((view, i) => ({
+          id: view.id,
+          database_id: databaseId,
+          name: view.name,
+          filters: view.filters,
+          sorts: view.sorts,
+          group_by: view.groupBy,
+          column_order: view.columnOrder,
+          position: i,
+        }))
+      );
+
+      await supabase.from('databases').update({
+        name: initialData.name,
+        description: initialData.description,
+        name_column_label: initialData.nameColumnLabel,
+        column_widths: initialData.columnWidths,
+        active_view_id: initialData.views[0].id,
+      }).eq('id', databaseId);
+    }
+
+    // Reload database
+    const db = await databaseService.getDatabase(databaseId);
+    if (db) setDatabase(db);
+  }, [databaseId]);
 
   // Get active view (computed)
-  const activeView = database.views.find(v => v.id === database.activeViewId) || database.views[0];
+  const activeView = database?.views.find(v => v.id === database.activeViewId) || database?.views[0] || {
+    id: '',
+    name: 'All Items',
+    filters: [],
+    sorts: [],
+    groupBy: null,
+    columnOrder: ['name'],
+  };
 
   // View management functions
   const addView = useCallback((name?: string) => {
+    if (!database || !databaseId) return activeView;
+
     const viewCount = database.views.length;
-    // Copy columnOrder from active view for new views
-    const currentColumnOrder = activeView.columnOrder;
     const newView: DatabaseView = {
       id: crypto.randomUUID(),
       name: name || `View ${viewCount + 1}`,
       filters: [],
       sorts: [],
       groupBy: null,
-      columnOrder: [...currentColumnOrder],
+      columnOrder: [...activeView.columnOrder],
     };
-    setDatabase(prev => ({
-      ...prev,
-      views: [...prev.views, newView],
-      activeViewId: newView.id,
-    }));
+
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        views: [...prev.views, newView],
+        activeViewId: newView.id,
+      };
+    });
+
+    // Persist
+    databaseService.createView(databaseId, newView, viewCount);
+    databaseService.updateDatabaseMeta(databaseId, { activeViewId: newView.id });
+
     return newView;
-  }, [database.views.length, activeView.columnOrder]);
+  }, [database, databaseId, activeView]);
 
   const deleteView = useCallback((id: string) => {
+    if (!database || !databaseId) return;
+    if (database.views.length <= 1) return;
+
+    const newViews = database.views.filter(v => v.id !== id);
+    const newActiveViewId = database.activeViewId === id ? newViews[0].id : database.activeViewId;
+
+    // Optimistic update
     setDatabase(prev => {
-      // Don't delete if it's the last view
-      if (prev.views.length <= 1) return prev;
-
-      const newViews = prev.views.filter(v => v.id !== id);
-      // If we're deleting the active view, switch to the first remaining view
-      const newActiveViewId = prev.activeViewId === id ? newViews[0].id : prev.activeViewId;
-
+      if (!prev) return prev;
       return {
         ...prev,
         views: newViews,
         activeViewId: newActiveViewId,
       };
     });
-  }, []);
+
+    // Persist
+    databaseService.deleteView(id);
+    if (database.activeViewId === id) {
+      databaseService.updateDatabaseMeta(databaseId, { activeViewId: newActiveViewId });
+    }
+  }, [database, databaseId]);
 
   const renameView = useCallback((id: string, name: string) => {
-    setDatabase(prev => ({
-      ...prev,
-      views: prev.views.map(v => v.id === id ? { ...v, name } : v),
-    }));
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        views: prev.views.map(v => v.id === id ? { ...v, name } : v),
+      };
+    });
+
+    // Persist
+    databaseService.updateView(id, { name });
   }, []);
 
   const setActiveView = useCallback((id: string) => {
-    setDatabase(prev => ({ ...prev, activeViewId: id }));
-  }, []);
+    setDatabase(prev => {
+      if (!prev) return prev;
+      if (databaseId) {
+        databaseService.updateDatabaseMeta(databaseId, { activeViewId: id });
+      }
+      return { ...prev, activeViewId: id };
+    });
+  }, [databaseId]);
 
   const duplicateView = useCallback((id: string) => {
+    if (!database || !databaseId) return activeView;
+
     const viewToDuplicate = database.views.find(v => v.id === id);
-    if (!viewToDuplicate) return database.views[0];
+    if (!viewToDuplicate) return activeView;
 
     const newView: DatabaseView = {
       id: crypto.randomUUID(),
@@ -462,79 +815,142 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       groupBy: viewToDuplicate.groupBy,
       columnOrder: [...viewToDuplicate.columnOrder],
     };
-    setDatabase(prev => ({
-      ...prev,
-      views: [...prev.views, newView],
-      activeViewId: newView.id,
-    }));
-    return newView;
-  }, [database.views]);
 
-  // Filter/sort/group operations now operate on the active view
+    // Optimistic update
+    setDatabase(prev => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        views: [...prev.views, newView],
+        activeViewId: newView.id,
+      };
+    });
+
+    // Persist
+    databaseService.createView(databaseId, newView, database.views.length);
+    databaseService.updateDatabaseMeta(databaseId, { activeViewId: newView.id });
+
+    return newView;
+  }, [database, databaseId, activeView]);
+
+  // Filter/sort/group operations
   const setFilters = useCallback((filters: FilterCondition[]) => {
-    setDatabase(prev => ({
-      ...prev,
-      views: prev.views.map(v =>
-        v.id === prev.activeViewId ? { ...v, filters } : v
-      ),
-    }));
-  }, []);
+    if (!database) return;
+
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const viewId = prev.activeViewId;
+      databaseService.updateView(viewId, { filters });
+      return {
+        ...prev,
+        views: prev.views.map(v => v.id === viewId ? { ...v, filters } : v),
+      };
+    });
+  }, [database]);
 
   const addFilter = useCallback((filter: FilterCondition) => {
-    setDatabase(prev => ({
-      ...prev,
-      views: prev.views.map(v =>
-        v.id === prev.activeViewId ? { ...v, filters: [...v.filters, filter] } : v
-      ),
-    }));
-  }, []);
+    if (!database) return;
+
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const view = prev.views.find(v => v.id === prev.activeViewId);
+      if (!view) return prev;
+
+      const newFilters = [...view.filters, filter];
+      databaseService.updateView(view.id, { filters: newFilters });
+
+      return {
+        ...prev,
+        views: prev.views.map(v => v.id === prev.activeViewId ? { ...v, filters: newFilters } : v),
+      };
+    });
+  }, [database]);
 
   const removeFilter = useCallback((index: number) => {
-    setDatabase(prev => ({
-      ...prev,
-      views: prev.views.map(v =>
-        v.id === prev.activeViewId ? { ...v, filters: v.filters.filter((_, i) => i !== index) } : v
-      ),
-    }));
-  }, []);
+    if (!database) return;
+
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const view = prev.views.find(v => v.id === prev.activeViewId);
+      if (!view) return prev;
+
+      const newFilters = view.filters.filter((_, i) => i !== index);
+      databaseService.updateView(view.id, { filters: newFilters });
+
+      return {
+        ...prev,
+        views: prev.views.map(v => v.id === prev.activeViewId ? { ...v, filters: newFilters } : v),
+      };
+    });
+  }, [database]);
 
   const setSorts = useCallback((sorts: SortCondition[]) => {
-    setDatabase(prev => ({
-      ...prev,
-      views: prev.views.map(v =>
-        v.id === prev.activeViewId ? { ...v, sorts } : v
-      ),
-    }));
-  }, []);
+    if (!database) return;
+
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const viewId = prev.activeViewId;
+      databaseService.updateView(viewId, { sorts });
+      return {
+        ...prev,
+        views: prev.views.map(v => v.id === viewId ? { ...v, sorts } : v),
+      };
+    });
+  }, [database]);
 
   const addSort = useCallback((sort: SortCondition) => {
-    setDatabase(prev => ({
-      ...prev,
-      views: prev.views.map(v =>
-        v.id === prev.activeViewId ? { ...v, sorts: [...v.sorts, sort] } : v
-      ),
-    }));
-  }, []);
+    if (!database) return;
+
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const view = prev.views.find(v => v.id === prev.activeViewId);
+      if (!view) return prev;
+
+      const newSorts = [...view.sorts, sort];
+      databaseService.updateView(view.id, { sorts: newSorts });
+
+      return {
+        ...prev,
+        views: prev.views.map(v => v.id === prev.activeViewId ? { ...v, sorts: newSorts } : v),
+      };
+    });
+  }, [database]);
 
   const removeSort = useCallback((index: number) => {
-    setDatabase(prev => ({
-      ...prev,
-      views: prev.views.map(v =>
-        v.id === prev.activeViewId ? { ...v, sorts: v.sorts.filter((_, i) => i !== index) } : v
-      ),
-    }));
-  }, []);
+    if (!database) return;
+
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const view = prev.views.find(v => v.id === prev.activeViewId);
+      if (!view) return prev;
+
+      const newSorts = view.sorts.filter((_, i) => i !== index);
+      databaseService.updateView(view.id, { sorts: newSorts });
+
+      return {
+        ...prev,
+        views: prev.views.map(v => v.id === prev.activeViewId ? { ...v, sorts: newSorts } : v),
+      };
+    });
+  }, [database]);
 
   const setGroupBy = useCallback((group: GroupCondition | null) => {
-    setDatabase(prev => ({
-      ...prev,
-      views: prev.views.map(v =>
-        v.id === prev.activeViewId ? { ...v, groupBy: group } : v
-      ),
-    }));
-  }, []);
+    if (!database) return;
+
+    setDatabase(prev => {
+      if (!prev) return prev;
+      const viewId = prev.activeViewId;
+      databaseService.updateView(viewId, { groupBy: group });
+      return {
+        ...prev,
+        views: prev.views.map(v => v.id === viewId ? { ...v, groupBy: group } : v),
+      };
+    });
+  }, [database]);
 
   const getFilteredAndSortedItems = useCallback(() => {
+    if (!database) return [];
+
     let items = [...database.items];
 
     // Apply search filter on name
@@ -618,13 +1034,13 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     }
 
     return items;
-  }, [database.items, activeView.filters, activeView.sorts, database.properties, searchQuery]);
+  }, [database, activeView.filters, activeView.sorts, searchQuery]);
 
   const getGroupedItems = useCallback(() => {
     const items = getFilteredAndSortedItems();
     const groups = new Map<string, DatabaseItem[]>();
 
-    if (!activeView.groupBy) {
+    if (!database || !activeView.groupBy) {
       groups.set('All Items', items);
       return groups;
     }
@@ -644,7 +1060,6 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         const option = property.options.find(o => o.id === value);
         groupKey = option?.label || 'No Value';
       } else if (property.type === 'multi-select' && property.options && Array.isArray(value)) {
-        // For multi-select, we add to multiple groups
         if (value.length === 0) {
           const existing = groups.get('No Value') || [];
           groups.set('No Value', [...existing, item]);
@@ -677,11 +1092,15 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     }
 
     return groups;
-  }, [activeView.groupBy, database.properties, getFilteredAndSortedItems]);
+  }, [database, activeView.groupBy, getFilteredAndSortedItems]);
 
-  // Don't render until initial data is loaded to prevent flash of default content
-  if (!isLoaded) {
-    return null;
+  // Don't render until initial data is loaded
+  if (isLoading || !database) {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <div className="text-muted-foreground">Loading database...</div>
+      </div>
+    );
   }
 
   return (
@@ -689,6 +1108,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       value={{
         database,
         searchQuery,
+        isLoading,
         addItem,
         updateItem,
         deleteItem,
