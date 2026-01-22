@@ -92,6 +92,28 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     loadDatabase();
   }, []);
 
+  // Refresh data when tab becomes visible (handles stale WebSocket connections)
+  useEffect(() => {
+    if (!databaseId) return;
+
+    const handleVisibilityChange = async () => {
+      if (document.visibilityState === 'visible') {
+        // Tab became visible - fetch fresh data to sync any missed updates
+        try {
+          const freshDb = await databaseService.getDatabase(databaseId);
+          if (freshDb) {
+            setDatabase(freshDb);
+          }
+        } catch (error) {
+          console.error('Failed to refresh database on visibility change:', error);
+        }
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, [databaseId]);
+
   // Set up realtime subscriptions
   useEffect(() => {
     if (!databaseId) return;
