@@ -518,6 +518,11 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     return groups;
   }, [database.groupBy, database.properties, getFilteredAndSortedItems]);
 
+  // Don't render until initial data is loaded to prevent flash of default content
+  if (!isLoaded) {
+    return null;
+  }
+
   return (
     <DatabaseContext.Provider
       value={{
