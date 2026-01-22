@@ -1,5 +1,16 @@
 import { useState } from 'react';
 import { Hash, Type, Calendar, CheckSquare, Link, List, ListChecks, Trash2 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -33,7 +44,7 @@ interface PropertyHeaderProps {
 }
 
 export function PropertyHeader({ property }: PropertyHeaderProps) {
-  const { updateProperty, deleteProperty, addSelectOption, removeSelectOption } = useDatabase();
+  const { updateProperty, deleteProperty, addSelectOption, removeSelectOption, updateSelectOption } = useDatabase();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(property.name);
   const [newOptionLabel, setNewOptionLabel] = useState('');
@@ -110,17 +121,51 @@ export function PropertyHeader({ property }: PropertyHeaderProps) {
                 {property.options?.map((option) => (
                   <div
                     key={option.id}
-                    className="flex items-center justify-between px-2 py-1 rounded bg-muted/50"
+                    className="flex items-center justify-between px-2 py-1 rounded bg-muted/50 gap-1"
                   >
-                    <span className="text-sm">{option.label}</span>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-5 w-5"
-                      onClick={() => removeSelectOption(property.id, option.id)}
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </Button>
+                    <Input
+                      defaultValue={option.label}
+                      className="h-6 text-sm px-1 flex-1"
+                      onBlur={(e) => {
+                        const newLabel = e.target.value.trim();
+                        if (newLabel && newLabel !== option.label) {
+                          updateSelectOption(property.id, option.id, newLabel);
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.currentTarget.blur();
+                        }
+                      }}
+                    />
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-5 w-5 flex-shrink-0"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete option</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Are you sure you want to delete "{option.label}"? This will remove the option from all items using it.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction
+                            onClick={() => removeSelectOption(property.id, option.id)}
+                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                          >
+                            Delete
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                   </div>
                 ))}
               </div>
@@ -143,17 +188,37 @@ export function PropertyHeader({ property }: PropertyHeaderProps) {
 
           <Separator />
 
-          <Button
-            variant="ghost"
-            className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
-            onClick={() => {
-              deleteProperty(property.id);
-              setOpen(false);
-            }}
-          >
-            <Trash2 className="h-4 w-4 mr-2" />
-            Delete property
-          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="ghost"
+                className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
+              >
+                <Trash2 className="h-4 w-4 mr-2" />
+                Delete property
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete property</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Are you sure you want to delete "{property.name}"? This will remove the property and all its values from every item.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={() => {
+                    deleteProperty(property.id);
+                    setOpen(false);
+                  }}
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                >
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </PopoverContent>
     </Popover>

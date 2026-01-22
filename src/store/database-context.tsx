@@ -92,6 +92,7 @@ interface DatabaseContextType {
   deleteProperty: (id: string) => void;
   addSelectOption: (propertyId: string, label: string) => void;
   removeSelectOption: (propertyId: string, optionId: string) => void;
+  updateSelectOption: (propertyId: string, optionId: string, label: string) => void;
   // Column operations
   reorderColumns: (fromIndex: number, toIndex: number) => void;
   setNameColumnLabel: (label: string) => void;
@@ -282,6 +283,22 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         }
         return item;
       }),
+    }));
+  }, []);
+
+  const updateSelectOption = useCallback((propertyId: string, optionId: string, label: string) => {
+    setDatabase(prev => ({
+      ...prev,
+      properties: prev.properties.map(prop =>
+        prop.id === propertyId
+          ? {
+              ...prop,
+              options: prop.options?.map(o =>
+                o.id === optionId ? { ...o, label } : o
+              ),
+            }
+          : prop
+      ),
     }));
   }, []);
 
@@ -504,6 +521,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         deleteProperty,
         addSelectOption,
         removeSelectOption,
+        updateSelectOption,
         reorderColumns,
         setNameColumnLabel,
         setColumnWidth,

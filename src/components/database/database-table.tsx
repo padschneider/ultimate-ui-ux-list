@@ -1,9 +1,8 @@
 import { useState, useRef, useCallback, useMemo } from 'react';
-import { Plus, MoreHorizontal, Trash2, ChevronDown, ChevronRight } from 'lucide-react';
+import { Plus, ChevronDown, ChevronRight } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -30,7 +29,7 @@ const DEFAULT_COLUMN_WIDTH = 180;
 const MIN_COLUMN_WIDTH = 100;
 
 export function DatabaseTable() {
-  const { database, addItem, updateItemProperty, deleteItem, addProperty, reorderColumns, setNameColumnLabel, setColumnWidth, getGroupedItems } = useDatabase();
+  const { database, addItem, updateItemProperty, addProperty, reorderColumns, setNameColumnLabel, setColumnWidth, getGroupedItems } = useDatabase();
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -158,30 +157,7 @@ export function DatabaseTable() {
                   className="font-medium"
                   style={{ width: getColumnWidth('name', true), minWidth: getColumnWidth('name', true), maxWidth: getColumnWidth('name', true) }}
                 >
-                  <div className="flex items-center gap-2">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-6 w-6 shrink-0 opacity-0 group-hover:opacity-100"
-                        >
-                          <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="start">
-                        <DropdownMenuItem onClick={() => handleItemClick(item)}>
-                          Open
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          className="text-destructive focus:text-destructive"
-                          onClick={() => deleteItem(item.id)}
-                        >
-                          <Trash2 className="h-4 w-4 mr-2" />
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                  <div className="flex items-center">
                     <HoverCard openDelay={300} closeDelay={100}>
                       <HoverCardTrigger asChild>
                         <button
@@ -191,7 +167,7 @@ export function DatabaseTable() {
                           {item.name || 'Untitled'}
                         </button>
                       </HoverCardTrigger>
-                      <HoverCardContent className="w-80 max-h-48 overflow-hidden" side="right" align="start">
+                      <HoverCardContent className="w-80 max-h-48 overflow-hidden" side="bottom" align="start">
                         <div className="space-y-2">
                           <p className="text-sm font-medium">{item.name || 'Untitled'}</p>
                           {item.content ? (
