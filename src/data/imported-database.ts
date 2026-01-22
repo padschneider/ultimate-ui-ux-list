@@ -1566,6 +1566,7 @@ export function createImportedDatabase(): Database {
   return {
     id: 'a5728b09-8dcc-4066-95bd-dd692b64f1c8',
     name: 'The Ultimate UI/UX Issue List',
+    description: 'A Notion-like database table. Add items, properties, filter, sort, and group your data.',
     properties,
     items: items.map(item => ({
       ...item,

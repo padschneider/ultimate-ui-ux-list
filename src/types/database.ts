@@ -40,6 +40,7 @@ export interface GroupCondition {
 export interface Database {
   id: string;
   name: string;
+  description: string;
   properties: Property[];
   items: DatabaseItem[];
   filters: FilterCondition[];
