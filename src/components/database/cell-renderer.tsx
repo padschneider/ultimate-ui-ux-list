@@ -90,10 +90,10 @@ function TextCell({ value, onChange }: { value: string; onChange: (v: string) =>
 
   return (
     <div
-      className="min-h-[28px] w-full cursor-text px-2 py-1 hover:bg-muted/50 rounded"
+      className="min-h-[28px] w-full cursor-pointer px-2 py-1 hover:bg-muted/50 rounded"
       onClick={() => setEditing(true)}
     >
-      {value || <span className="text-muted-foreground">Empty</span>}
+      {value}
     </div>
   );
 }
@@ -143,10 +143,10 @@ function NumberCell({ value, onChange }: { value: number; onChange: (v: number) 
 
   return (
     <div
-      className="min-h-[28px] w-full cursor-text px-2 py-1 hover:bg-muted/50 rounded"
+      className="min-h-[28px] w-full cursor-pointer px-2 py-1 hover:bg-muted/50 rounded"
       onClick={() => setEditing(true)}
     >
-      {value !== undefined ? value : <span className="text-muted-foreground">Empty</span>}
+      {value !== undefined ? value : null}
     </div>
   );
 }
@@ -167,12 +167,10 @@ function SelectCell({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <div className="min-h-[28px] w-full cursor-pointer px-1 py-1 hover:bg-muted/50 rounded flex items-center">
-          {selectedOption ? (
+          {selectedOption && (
             <Badge variant="secondary" className={cn('font-normal', selectedOption.color)}>
               {selectedOption.label}
             </Badge>
-          ) : (
-            <span className="text-muted-foreground px-1">Empty</span>
           )}
         </div>
       </PopoverTrigger>
@@ -229,15 +227,11 @@ function MultiSelectCell({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <div className="min-h-[28px] w-full cursor-pointer px-1 py-1 hover:bg-muted/50 rounded flex items-center flex-wrap gap-1">
-          {selectedOptions.length > 0 ? (
-            selectedOptions.map((option) => (
-              <Badge key={option.id} variant="secondary" className={cn('font-normal', option.color)}>
-                {option.label}
-              </Badge>
-            ))
-          ) : (
-            <span className="text-muted-foreground px-1">Empty</span>
-          )}
+          {selectedOptions.map((option) => (
+            <Badge key={option.id} variant="secondary" className={cn('font-normal', option.color)}>
+              {option.label}
+            </Badge>
+          ))}
         </div>
       </PopoverTrigger>
       <PopoverContent className="p-0 w-[200px]" align="start">
@@ -297,13 +291,11 @@ function DateCell({ value, onChange }: { value: string; onChange: (v: string) =>
       className="min-h-[28px] w-full cursor-pointer px-2 py-1 hover:bg-muted/50 rounded flex items-center gap-1"
       onClick={() => setEditing(true)}
     >
-      {value ? (
+      {value && (
         <>
           <Calendar className="h-3 w-3 text-muted-foreground" />
           {new Date(value).toLocaleDateString()}
         </>
-      ) : (
-        <span className="text-muted-foreground">Empty</span>
       )}
     </div>
   );
@@ -362,10 +354,10 @@ function UrlCell({ value, onChange }: { value: string; onChange: (v: string) => 
 
   return (
     <div
-      className="min-h-[28px] w-full cursor-text px-2 py-1 hover:bg-muted/50 rounded flex items-center gap-1"
+      className="min-h-[28px] w-full cursor-pointer px-2 py-1 hover:bg-muted/50 rounded flex items-center gap-1"
       onClick={() => setEditing(true)}
     >
-      {value ? (
+      {value && (
         <>
           <ExternalLink className="h-3 w-3 text-muted-foreground flex-shrink-0" />
           <a
@@ -378,8 +370,6 @@ function UrlCell({ value, onChange }: { value: string; onChange: (v: string) => 
             {value}
           </a>
         </>
-      ) : (
-        <span className="text-muted-foreground">Empty</span>
       )}
     </div>
   );

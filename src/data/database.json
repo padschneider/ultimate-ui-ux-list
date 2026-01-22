@@ -113,11 +113,6 @@
       ]
     },
     {
-      "id": "2d129e19-d695-4315-ac17-a663e50e452c",
-      "name": "Phase 1 Fix",
-      "type": "checkbox"
-    },
-    {
       "id": "0e907eab-018f-4e5c-b52a-00ca4b34ce73",
       "name": "Type",
       "type": "multi-select",
@@ -131,6 +126,53 @@
           "id": "cbc08cee-9440-4120-b61d-c15ee06965fd",
           "label": "Planning",
           "color": "bg-pink-100 text-pink-800"
+        }
+      ]
+    },
+    {
+      "id": "dup-category-001",
+      "name": "Duplicate",
+      "type": "select",
+      "options": [
+        {
+          "id": "dup-ctx-menu",
+          "label": "Context Menus",
+          "color": "bg-purple-100 text-purple-800"
+        },
+        {
+          "id": "dup-inspector",
+          "label": "Inspector Consolidation",
+          "color": "bg-indigo-100 text-indigo-800"
+        },
+        {
+          "id": "dup-asset-more",
+          "label": "Asset Library More Button",
+          "color": "bg-cyan-100 text-cyan-800"
+        },
+        {
+          "id": "dup-slider",
+          "label": "Slider Reset/Defaults",
+          "color": "bg-teal-100 text-teal-800"
+        },
+        {
+          "id": "dup-multisel",
+          "label": "Multi-selection/Editing",
+          "color": "bg-emerald-100 text-emerald-800"
+        },
+        {
+          "id": "dup-timeline-dnd",
+          "label": "Timeline Drag & Drop",
+          "color": "bg-lime-100 text-lime-800"
+        },
+        {
+          "id": "dup-eyedropper",
+          "label": "Eyedropper",
+          "color": "bg-amber-100 text-amber-800"
+        },
+        {
+          "id": "dup-font-picker",
+          "label": "Font/Text Style Picker",
+          "color": "bg-rose-100 text-rose-800"
         }
       ]
     }
@@ -147,7 +189,7 @@
           "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
           "258f4878-f4de-4d22-97cb-6bad73235897"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-inspector"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:49:18.846Z"
@@ -165,8 +207,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -186,7 +227,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-timeline-dnd"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -204,8 +245,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -223,8 +263,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -242,8 +281,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -262,8 +300,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -284,8 +321,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "8f5e1ff8-51a1-4512-a921-11873e85536e",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -304,8 +340,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -324,8 +359,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -345,7 +379,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-slider"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -364,8 +398,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -382,8 +415,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -403,7 +435,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-timeline-dnd"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -422,7 +454,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-asset-more"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -441,7 +473,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-ctx-menu"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -460,7 +492,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-multisel"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -478,8 +510,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -498,10 +529,10 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false,
         "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
           "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
-        ]
+        ],
+        "dup-category-001": "dup-font-picker"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T12:08:07.973Z"
@@ -519,8 +550,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -539,7 +569,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-ctx-menu"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -557,8 +587,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -577,8 +606,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -588,7 +616,6 @@
       "name": "Multi-editing on canvas",
       "content": "<ul><li>Canvas: Can’t edit the properties of multiple selected items at once</li></ul>\n<p><img src=\"/images/multi-editing-on-canvas/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
       "properties": {
-        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
         "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
         "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
         "e4e89302-f710-49af-bc3f-0f628c7266e7": [
@@ -597,10 +624,10 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-multisel"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
-      "updatedAt": "2026-01-22T11:43:09.289Z"
+      "updatedAt": "2026-01-22T13:16:12.077Z"
     },
     {
       "id": "4f983f26-3c1d-41b7-8565-a7d67e93d2d1",
@@ -615,8 +642,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": true
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -633,8 +659,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -653,7 +678,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": true
+        "dup-category-001": "dup-asset-more"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -674,7 +699,7 @@
           "8f5e1ff8-51a1-4512-a921-11873e85536e",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-timeline-dnd"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -693,8 +718,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -711,8 +735,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -730,8 +753,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -748,8 +770,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -767,8 +788,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -786,8 +806,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -806,8 +825,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -826,8 +844,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -847,7 +864,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-ctx-menu"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -866,8 +883,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -885,8 +901,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -904,8 +919,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -923,8 +937,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -943,7 +956,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-slider"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -961,8 +974,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -980,8 +992,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1000,7 +1011,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-slider"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1018,8 +1029,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1038,7 +1048,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-slider"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1055,8 +1065,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1076,8 +1085,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "8f5e1ff8-51a1-4512-a921-11873e85536e",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1098,8 +1106,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "8f5e1ff8-51a1-4512-a921-11873e85536e",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1117,8 +1124,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1137,7 +1143,7 @@
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-slider"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1156,8 +1162,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1175,8 +1180,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1195,8 +1199,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1215,8 +1218,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1234,8 +1236,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1253,8 +1254,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1273,8 +1273,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1292,8 +1291,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1311,8 +1309,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1331,7 +1328,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-timeline-dnd"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1349,8 +1346,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1369,8 +1365,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1388,8 +1383,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1407,8 +1401,7 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1426,8 +1419,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1445,8 +1437,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1463,8 +1454,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1482,8 +1472,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1501,8 +1490,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1519,8 +1507,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1538,8 +1525,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1556,8 +1542,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1575,8 +1560,7 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        ]
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
       "updatedAt": "2026-01-22T11:43:09.289Z"
@@ -1586,16 +1570,15 @@
       "name": "Text Style switching Web and Mobile",
       "content": "",
       "properties": {
-        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
           "8f5e1ff8-51a1-4512-a921-11873e85536e",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
         ],
-        "2d129e19-d695-4315-ac17-a663e50e452c": false
+        "dup-category-001": "dup-font-picker"
       },
       "createdAt": "2026-01-22T11:43:09.289Z",
-      "updatedAt": "2026-01-22T11:43:09.289Z"
+      "updatedAt": "2026-01-22T13:16:13.909Z"
     },
     {
       "id": "f2080c50-26f7-4a56-9c9c-9733ece84e10",
@@ -1655,7 +1638,8 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ]
+        ],
+        "dup-category-001": "dup-eyedropper"
       },
       "createdAt": "2026-01-22T12:14:02.939Z",
       "updatedAt": "2026-01-22T12:14:02.939Z"
@@ -1822,7 +1806,8 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ]
+        ],
+        "dup-category-001": "dup-eyedropper"
       },
       "createdAt": "2026-01-22T12:14:02.942Z",
       "updatedAt": "2026-01-22T12:14:02.942Z"
@@ -1868,7 +1853,8 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ]
+        ],
+        "dup-category-001": "dup-multisel"
       },
       "createdAt": "2026-01-22T12:14:02.942Z",
       "updatedAt": "2026-01-22T12:14:02.942Z"
@@ -1959,7 +1945,8 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "bbcdbb10-0b7e-4015-a6a2-4031a715caf3",
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ]
+        ],
+        "dup-category-001": "dup-eyedropper"
       },
       "createdAt": "2026-01-22T12:14:02.944Z",
       "updatedAt": "2026-01-22T12:14:02.944Z"
@@ -1975,7 +1962,8 @@
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "bbcdbb10-0b7e-4015-a6a2-4031a715caf3",
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ]
+        ],
+        "dup-category-001": "dup-eyedropper"
       },
       "createdAt": "2026-01-22T12:14:02.944Z",
       "updatedAt": "2026-01-22T12:14:02.944Z"
@@ -1990,7 +1978,8 @@
         ],
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ]
+        ],
+        "dup-category-001": "dup-multisel"
       },
       "createdAt": "2026-01-22T12:14:02.944Z",
       "updatedAt": "2026-01-22T12:14:02.944Z"
@@ -2101,7 +2090,8 @@
       "properties": {
         "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
           "8f5e1ff8-51a1-4512-a921-11873e85536e"
-        ]
+        ],
+        "dup-category-001": "dup-inspector"
       },
       "createdAt": "2026-01-22T12:33:22.054Z",
       "updatedAt": "2026-01-22T12:36:25.838Z"
@@ -2191,15 +2181,24 @@
           "8f5e1ff8-51a1-4512-a921-11873e85536e",
           "b8e23ad3-63c8-4cf2-843c-552775dd03f1",
           "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
-        ]
+        ],
+        "dup-category-001": "dup-font-picker"
       },
       "createdAt": "2026-01-22T12:33:22.054Z",
       "updatedAt": "2026-01-22T12:33:22.054Z"
     }
   ],
-  "filters": [],
+  "filters": [
+    {
+      "propertyId": "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e",
+      "operator": "not_equals",
+      "value": "ce133d0a-c401-417f-9a9a-8138cfe96dbe"
+    }
+  ],
   "sorts": [],
-  "groupBy": null,
+  "groupBy": {
+    "propertyId": "dup-category-001"
+  },
   "columnOrder": [
     "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e",
     "name",
@@ -2207,8 +2206,8 @@
     "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913",
     "e4e89302-f710-49af-bc3f-0f628c7266e7",
     "36162a3d-db0a-4753-a6da-d55ea8c4b818",
-    "2d129e19-d695-4315-ac17-a663e50e452c",
-    "0e907eab-018f-4e5c-b52a-00ca4b34ce73"
+    "0e907eab-018f-4e5c-b52a-00ca4b34ce73",
+    "dup-category-001"
   ],
   "nameColumnLabel": "Name",
   "columnWidths": {
