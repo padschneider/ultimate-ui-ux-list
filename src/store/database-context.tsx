@@ -1,11 +1,86 @@
-import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import type { Database, DatabaseItem, Property, PropertyType, FilterCondition, SortCondition, GroupCondition, SelectOption } from '@/types/database';
 import { PROPERTY_COLORS } from '@/types/database';
 import { createImportedDatabase } from '@/data/imported-database';
 
+const STORAGE_KEY = 'notion-database';
+const API_URL = '/api/database';
+const SAVE_DEBOUNCE_MS = 500;
+
+function serializeDatabase(db: Database): string {
+  return JSON.stringify(db, (_key, value) => {
+    if (value instanceof Date) {
+      return { __type: 'Date', value: value.toISOString() };
+    }
+    return value;
+  }, 2);
+}
+
+function deserializeDatabase(json: string): Database {
+  return JSON.parse(json, (_key, value) => {
+    if (value && typeof value === 'object' && value.__type === 'Date') {
+      return new Date(value.value);
+    }
+    return value;
+  });
+}
+
+function ensureColumnWidths(db: Database): Database {
+  if (!db.columnWidths) {
+    db.columnWidths = {};
+  }
+  return db;
+}
+
+// localStorage functions (cache for offline/production)
+function saveToStorage(db: Database): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, serializeDatabase(db));
+  } catch (e) {
+    console.error('Failed to save database to localStorage:', e);
+  }
+}
+
+// API functions (for dev server - saves to file)
+async function loadFromApi(): Promise<Database | null> {
+  try {
+    const res = await fetch(API_URL);
+    if (res.ok) {
+      const text = await res.text();
+      return ensureColumnWidths(deserializeDatabase(text));
+    }
+  } catch {
+    // API not available (production build)
+  }
+  return null;
+}
+
+async function saveToApi(db: Database): Promise<boolean> {
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: serializeDatabase(db),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function deleteFromApi(): Promise<boolean> {
+  try {
+    const res = await fetch(API_URL, { method: 'DELETE' });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 interface DatabaseContextType {
   database: Database;
+  searchQuery: string;
   // Item operations
   addItem: (name?: string) => DatabaseItem;
   updateItem: (id: string, updates: Partial<DatabaseItem>) => void;
@@ -17,6 +92,10 @@ interface DatabaseContextType {
   deleteProperty: (id: string) => void;
   addSelectOption: (propertyId: string, label: string) => void;
   removeSelectOption: (propertyId: string, optionId: string) => void;
+  // Column operations
+  reorderColumns: (fromIndex: number, toIndex: number) => void;
+  setNameColumnLabel: (label: string) => void;
+  setColumnWidth: (columnId: string, width: number) => void;
   // View operations
   setFilters: (filters: FilterCondition[]) => void;
   addFilter: (filter: FilterCondition) => void;
@@ -25,19 +104,57 @@ interface DatabaseContextType {
   addSort: (sort: SortCondition) => void;
   removeSort: (index: number) => void;
   setGroupBy: (group: GroupCondition | null) => void;
+  setSearchQuery: (query: string) => void;
   // Computed
   getFilteredAndSortedItems: () => DatabaseItem[];
   getGroupedItems: () => Map<string, DatabaseItem[]>;
+  // Storage
+  resetToDefault: () => void;
 }
 
 const DatabaseContext = createContext<DatabaseContextType | null>(null);
 
-const createInitialDatabase = (): Database => {
-  return createImportedDatabase();
-};
-
 export function DatabaseProvider({ children }: { children: ReactNode }) {
-  const [database, setDatabase] = useState<Database>(createInitialDatabase);
+  const [database, setDatabase] = useState<Database>(createImportedDatabase);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Load from API (JSON file) on mount - this is the source of truth
+  useEffect(() => {
+    loadFromApi().then(data => {
+      if (data) {
+        setDatabase(data);
+        saveToStorage(data); // Sync to localStorage
+      }
+      setIsLoaded(true);
+    });
+  }, []);
+
+  // Auto-save to localStorage and API (debounced) on every change
+  useEffect(() => {
+    // Skip saving until initial load completes
+    if (!isLoaded) {
+      return;
+    }
+
+    // Always save to localStorage immediately
+    saveToStorage(database);
+
+    // Debounce API saves to avoid excessive file writes during rapid changes
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+    }
+    saveTimeoutRef.current = setTimeout(() => {
+      saveToApi(database);
+    }, SAVE_DEBOUNCE_MS);
+
+    return () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+    };
+  }, [database, isLoaded]);
 
   const addItem = useCallback((name = 'Untitled') => {
     const newItem: DatabaseItem = {
@@ -96,6 +213,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     setDatabase(prev => ({
       ...prev,
       properties: [...prev.properties, newProperty],
+      columnOrder: [...prev.columnOrder, newProperty.id],
     }));
     return newProperty;
   }, []);
@@ -113,6 +231,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     setDatabase(prev => ({
       ...prev,
       properties: prev.properties.filter(prop => prop.id !== id),
+      columnOrder: prev.columnOrder.filter(colId => colId !== id),
       items: prev.items.map(item => {
         const { [id]: _, ...restProperties } = item.properties;
         return { ...item, properties: restProperties };
@@ -166,6 +285,32 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const reorderColumns = useCallback((fromIndex: number, toIndex: number) => {
+    setDatabase(prev => {
+      const newOrder = [...prev.columnOrder];
+      const [moved] = newOrder.splice(fromIndex, 1);
+      newOrder.splice(toIndex, 0, moved);
+      return { ...prev, columnOrder: newOrder };
+    });
+  }, []);
+
+  const setNameColumnLabel = useCallback((label: string) => {
+    setDatabase(prev => ({ ...prev, nameColumnLabel: label }));
+  }, []);
+
+  const setColumnWidth = useCallback((columnId: string, width: number) => {
+    setDatabase(prev => ({
+      ...prev,
+      columnWidths: { ...prev.columnWidths, [columnId]: width },
+    }));
+  }, []);
+
+  const resetToDefault = useCallback(() => {
+    localStorage.removeItem(STORAGE_KEY);
+    deleteFromApi();
+    setDatabase(createImportedDatabase());
+  }, []);
+
   const setFilters = useCallback((filters: FilterCondition[]) => {
     setDatabase(prev => ({ ...prev, filters }));
   }, []);
@@ -202,6 +347,12 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
 
   const getFilteredAndSortedItems = useCallback(() => {
     let items = [...database.items];
+
+    // Apply search filter on name
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      items = items.filter(item => item.name.toLowerCase().includes(query));
+    }
 
     // Apply filters
     for (const filter of database.filters) {
@@ -278,7 +429,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     }
 
     return items;
-  }, [database.items, database.filters, database.sorts, database.properties]);
+  }, [database.items, database.filters, database.sorts, database.properties, searchQuery]);
 
   const getGroupedItems = useCallback(() => {
     const items = getFilteredAndSortedItems();
@@ -343,6 +494,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     <DatabaseContext.Provider
       value={{
         database,
+        searchQuery,
         addItem,
         updateItem,
         deleteItem,
@@ -352,6 +504,9 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         deleteProperty,
         addSelectOption,
         removeSelectOption,
+        reorderColumns,
+        setNameColumnLabel,
+        setColumnWidth,
         setFilters,
         addFilter,
         removeFilter,
@@ -359,8 +514,10 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         addSort,
         removeSort,
         setGroupBy,
+        setSearchQuery,
         getFilteredAndSortedItems,
         getGroupedItems,
+        resetToDefault,
       }}
     >
       {children}
