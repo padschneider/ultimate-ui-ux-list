@@ -119,11 +119,15 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     if (!databaseId) return;
 
     const channel = supabase.channel(`database:${databaseId}`)
+      .on('system', { event: '*' }, (status) => {
+        console.log('Supabase channel status:', status);
+      })
       // Items changes
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'items', filter: `database_id=eq.${databaseId}` },
         (payload) => {
+          console.log('Realtime INSERT item:', payload);
           const newItem = payload.new as DbItem;
           setDatabase(prev => {
             if (!prev) return prev;
@@ -147,6 +151,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'items', filter: `database_id=eq.${databaseId}` },
         (payload) => {
+          console.log('Realtime UPDATE item:', payload);
           const updated = payload.new as DbItem;
           setDatabase(prev => {
             if (!prev) return prev;
@@ -187,6 +192,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'properties', filter: `database_id=eq.${databaseId}` },
         (payload) => {
+          console.log('Realtime INSERT property:', payload);
           const newProp = payload.new as DbProperty;
           setDatabase(prev => {
             if (!prev) return prev;
@@ -321,7 +327,9 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
           });
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        console.log('Supabase subscription status:', status);
+      });
 
     return () => {
       supabase.removeChannel(channel);
