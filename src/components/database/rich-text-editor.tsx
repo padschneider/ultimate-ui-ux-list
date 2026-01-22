@@ -1,7 +1,8 @@
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
-import { useEffect } from 'react';
+import Image from '@tiptap/extension-image';
+import { useEffect, useRef, useCallback } from 'react';
 import { Bold, Italic, Strikethrough, List, ListOrdered, Quote, Undo, Redo, Code } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -14,6 +15,28 @@ interface RichTextEditorProps {
 }
 
 export function RichTextEditor({ content, onChange, placeholder = 'Start writing...' }: RichTextEditorProps) {
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isInternalUpdate = useRef(false);
+
+  const debouncedOnChange = useCallback((html: string) => {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+    debounceRef.current = setTimeout(() => {
+      isInternalUpdate.current = true;
+      onChange(html);
+    }, 300);
+  }, [onChange]);
+
+  // Cleanup debounce on unmount
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+      }
+    };
+  }, []);
+
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -24,10 +47,15 @@ export function RichTextEditor({ content, onChange, placeholder = 'Start writing
       Placeholder.configure({
         placeholder,
       }),
+      Image.configure({
+        HTMLAttributes: {
+          class: 'max-w-full h-auto rounded-md',
+        },
+      }),
     ],
     content,
     onUpdate: ({ editor }) => {
-      onChange(editor.getHTML());
+      debouncedOnChange(editor.getHTML());
     },
     editorProps: {
       attributes: {
@@ -37,6 +65,11 @@ export function RichTextEditor({ content, onChange, placeholder = 'Start writing
   });
 
   useEffect(() => {
+    // Skip syncing if this update came from our own typing
+    if (isInternalUpdate.current) {
+      isInternalUpdate.current = false;
+      return;
+    }
     if (editor && content !== editor.getHTML()) {
       editor.commands.setContent(content);
     }

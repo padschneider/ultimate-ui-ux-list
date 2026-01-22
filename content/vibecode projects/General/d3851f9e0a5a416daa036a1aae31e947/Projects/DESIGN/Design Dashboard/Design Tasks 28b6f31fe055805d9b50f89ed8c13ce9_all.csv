@@ -1,0 +1,63 @@
+﻿Name,Assign,Person,Platform,Product Initiatives,Status,Type
+Fix Font Auto Size UX,Dustin Kummer,,Web,,Stale,Vibe
+Modernize UI,Marius Wies,,Web,,Archived,UI/UX
+Control Video Speed,Marius Wies,,"Engine, Web","Control video speed [Web] (https://www.notion.so/Control-video-speed-Web-11c6f31fe05580b6a70dd64bede792a5?pvs=21), Control video speed [Engine] (https://www.notion.so/Control-video-speed-Engine-2856f31fe05580fba224c5a3e5ed1e5f?pvs=21)",Archived,UI/UX
+Enter to confirm,Marius Wies,,Web,,Archived,UI/UX
+Timeline Multiselect,Dustin Kummer,,Web,,Stale,Vibe
+Update Orientation Toggle Icon,Marius Wies,,Web,,Archived,Vibe
+Timeline Overflow Handling & Hugging,Marius Wies,,Web,,Archived,Vibe
+Native Eyedropper (Chrome),Patrick Schneider,,Web,,Archived,Vibe
+"Custom Eyedropper (Firefox, Safari)",Patrick Schneider,,"Engine, Web",,Stale,Vibe
+Hide UI and Selection Frame in Eyedropper Mode,Patrick Schneider,,Web,,Dev Handover,Vibe
+Selection Colors,Patrick Schneider,,Web,,Stale,Vibe
+Improved Selection Frame Handle Hiding Behaviour,Patrick Schneider,,Engine,,Archived,Vibe
+Improved Position Dropdown,Patrick Schneider,,Web,,Dev Handover,Vibe
+Canvas Add Page Button,Patrick Schneider,,Web,,Dev Handover,Vibe
+Placeholder Mode Toggle,Patrick Schneider,,Web,,Stale,Vibe
+Quick Change Color Popover,Patrick Schneider,,Web,,Stale,Vibe
+Layerlist Panel,Patrick Schneider,,Web,,Archived,Vibe
+Additive Effects and Filters,Dustin Kummer,,Web,,Stale,Vibe
+Better Fallbacks and actual Asset Names,Patrick Schneider,,Web,,Archived,Vibe
+Convert legacy Filters & Effects to Asset Source,Patrick Schneider,,Web,,Stale,Vibe
+Product Showcase,Patrick Schneider,,,,Archived,UI/UX
+Prevent playhead to jump on selection,Marius Wies,,Web,,Dev Handover,Vibe
+Animated Effects,Dustin Kummer,,"Engine, Web",,Backlog,Vibe
+Visual First Editor Morph,"Marius Wies, Patrick Schneider",,,,Archived,Graphic
+Linux Server Icon,Dustin Kummer,,,,Archived,Graphic
+AI Plugin UI/UX Improvements Concept,Dustin Kummer,,"Android, Web, iOS",,Backlog,UI/UX
+Turn Webinar Presentation into A4 Format,,,,,Archived,Graphic
+Multiediting,Patrick Schneider,,Web,,Stale,Vibe
+Demo Page PDF/X-3,Dustin Kummer,,Web,,Archived,UI/UX
+Vibe Backlog,"Patrick Schneider, Dustin Kummer, Marius Wies, Frank Rausch",,,,Stale,
+Frame-by-Frame Navigation,Marius Wies,,Web,,Dev Handover,"UI/UX, Vibe"
+Remove Overlay behind drop layer,Marius Wies,,Web,,Dev Handover,"UI/UX, Vibe"
+Update Design System,"Marius Wies, Dustin Kummer, Patrick Schneider",,,,Archived,UI/UX
+Fix AI Website Slop,Dustin Kummer,,Web,,Archived,Vibe
+Drop Layer Position (when timeline is zoomed and scrolled),Marius Wies,,Web,,Dev Handover,"UI/UX, Vibe"
+Replace Block Shape,Patrick Schneider,,Web,,Dev Handover,Vibe
+Test Web UI File for Customers,Patrick Schneider,,Web,,Archived,UI/UX
+Fix floaty inspectorbar shadow,Dustin Kummer,,Web,,Archived,UI/UX
+Design Brainstorm,"Patrick Schneider, Dustin Kummer, Marius Wies",,,,Archived,
+UI Modernization Fixes,Marius Wies,,Web,,Up Next,UI/UX
+Change Page Shape,Patrick Schneider,,Web,,Dev Handover,Vibe
+Auto Generate Captions,Patrick Schneider,,Web,,Done,UI/UX
+Landing Page Concept,"Jan Bussieck, Sascha Schwabbauer, Eileen Wösner, Syuzanna Hovakimyan, Dustin Kummer, Marius Wies, Patrick Schneider, Harry Whitford",,Web,,In progress,UI/UX
+Hide UI when Eyedropper is Active,Patrick Schneider,,"Engine, Web",,Stale,Vibe
+limit text frame growth to page boundaries,Patrick Schneider,,Engine,,Stale,Vibe
+Delete textblocks when empty,Patrick Schneider,,Web,,Archived,Vibe
+Studio Fixes,Patrick Schneider,,Web,,Archived,Vibe
+Starter Kit Configs,Marius Wies,,Web,,In progress,Vibe
+Web Mobile UI Concept,"Patrick Schneider, Dustin Kummer",,Web,,In progress,UI/UX
+Review Rive,Patrick Schneider,,,,Backlog,
+Ex Machina CI,Marius Wies,,,,In progress,Graphic
+Improved Font Selection,"Marius Wies, Patrick Schneider",,Web,,Up Next,UI/UX
+Consolidate Product/Design Slack Channels,Patrick Schneider,,,,Done,
+Exporter Test File,Patrick Schneider,,,,Done,Graphic
+Virtual Office,Patrick Schneider,,,,In progress,
+Mobile Assesment and Deficites,Dustin Kummer,,"Android, Web, iOS",,Done,UI/UX
+Customer Dashboard/Studio,Dustin Kummer,,Web,,In progress,Concept
+Showcase Emulator Polish,Marius Wies,,,,Done,Vibe
+Video Editor Website Design,,,,,Up Next,
+shortlist web improvements,,,,,Up Next,
+starterkits nex steps,,,,,Up Next,
+aftereffects test files,,,,,Backlog,

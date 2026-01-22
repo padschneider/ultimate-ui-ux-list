@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Hash, Type, Calendar, CheckSquare, Link, List, ListChecks, Trash2, GripVertical } from 'lucide-react';
+import { Hash, Type, Calendar, CheckSquare, Link, List, ListChecks, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -65,7 +65,6 @@ export function PropertyHeader({ property }: PropertyHeaderProps) {
           variant="ghost"
           className="h-8 px-2 font-normal justify-start gap-2 w-full"
         >
-          <GripVertical className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />
           {PROPERTY_TYPE_ICONS[property.type]}
           <span className="truncate">{property.name}</span>
         </Button>

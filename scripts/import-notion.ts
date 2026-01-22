@@ -111,7 +111,6 @@ function parseMarkdownContent(filePath: string): string {
 
   // Skip the title and property lines at the top
   let startIdx = 0;
-  let inProperties = true;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
@@ -122,23 +121,20 @@ function parseMarkdownContent(filePath: string): string {
       continue;
     }
 
-    // Skip property lines (contain colon, like "Priority: High")
-    if (inProperties && line.match(/^[A-Za-z\s.]+:\s*.+$/)) {
+    // Skip empty lines
+    if (line === '') {
       startIdx = i + 1;
       continue;
     }
 
-    // Empty line marks end of properties section
-    if (inProperties && line === '') {
-      inProperties = false;
+    // Skip property lines (contain colon, like "Priority: High" or "IMG.LY SDK Phase 1 Fixes: No")
+    if (line.match(/^[A-Za-z0-9\s.]+:\s*.+$/)) {
       startIdx = i + 1;
       continue;
     }
 
-    // Non-empty line after properties - this is the content
-    if (!inProperties && line !== '') {
-      break;
-    }
+    // Non-empty, non-property line - this is the start of content
+    break;
   }
 
   const contentLines = lines.slice(startIdx);

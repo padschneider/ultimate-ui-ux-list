@@ -1,0 +1,2221 @@
+{
+  "id": "a5728b09-8dcc-4066-95bd-dd692b64f1c8",
+  "name": "The Ultimate UI/UX Issue List",
+  "properties": [
+    {
+      "id": "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e",
+      "name": "Status",
+      "type": "select",
+      "options": [
+        {
+          "id": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+          "label": "Done",
+          "color": "bg-green-100 text-green-800"
+        },
+        {
+          "id": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+          "label": "Next",
+          "color": "bg-blue-100 text-blue-800"
+        }
+      ]
+    },
+    {
+      "id": "832fa860-6242-4001-9e23-4e335426ac2a",
+      "name": "Category",
+      "type": "select",
+      "options": [
+        {
+          "id": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+          "label": "Usability",
+          "color": "bg-gray-100 text-gray-800"
+        },
+        {
+          "id": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+          "label": "Behavior",
+          "color": "bg-red-100 text-red-800"
+        },
+        {
+          "id": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+          "label": "Discoverability",
+          "color": "bg-orange-100 text-orange-800"
+        },
+        {
+          "id": "e49add6c-618f-4591-b741-ebc67b476f0e",
+          "label": "Aesthetics",
+          "color": "bg-yellow-100 text-yellow-800"
+        }
+      ]
+    },
+    {
+      "id": "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913",
+      "name": "Priority",
+      "type": "select",
+      "options": [
+        {
+          "id": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+          "label": "High",
+          "color": "bg-red-100 text-red-800"
+        },
+        {
+          "id": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+          "label": "Medium",
+          "color": "bg-yellow-100 text-yellow-800"
+        },
+        {
+          "id": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+          "label": "Low",
+          "color": "bg-gray-100 text-gray-800"
+        }
+      ]
+    },
+    {
+      "id": "e4e89302-f710-49af-bc3f-0f628c7266e7",
+      "name": "Target Group",
+      "type": "multi-select",
+      "options": [
+        {
+          "id": "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "label": "Amateur",
+          "color": "bg-green-100 text-green-800"
+        },
+        {
+          "id": "258f4878-f4de-4d22-97cb-6bad73235897",
+          "label": "Professional",
+          "color": "bg-blue-100 text-blue-800"
+        }
+      ]
+    },
+    {
+      "id": "36162a3d-db0a-4753-a6da-d55ea8c4b818",
+      "name": "Platform",
+      "type": "multi-select",
+      "options": [
+        {
+          "id": "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "label": "Android",
+          "color": "bg-orange-100 text-orange-800"
+        },
+        {
+          "id": "b8e23ad3-63c8-4cf2-843c-552775dd03f1",
+          "label": "iOS",
+          "color": "bg-yellow-100 text-yellow-800"
+        },
+        {
+          "id": "8f5e1ff8-51a1-4512-a921-11873e85536e",
+          "label": "Web",
+          "color": "bg-green-100 text-green-800"
+        },
+        {
+          "id": "bbcdbb10-0b7e-4015-a6a2-4031a715caf3",
+          "label": "Engine",
+          "color": "bg-blue-100 text-blue-800"
+        }
+      ]
+    },
+    {
+      "id": "2d129e19-d695-4315-ac17-a663e50e452c",
+      "name": "Phase 1 Fix",
+      "type": "checkbox"
+    },
+    {
+      "id": "0e907eab-018f-4e5c-b52a-00ca4b34ce73",
+      "name": "Type",
+      "type": "multi-select",
+      "options": [
+        {
+          "id": "f4085e1f-c991-452b-8a50-a31c7b28a5d9",
+          "label": "Vibe",
+          "color": "bg-orange-100 text-orange-800"
+        },
+        {
+          "id": "cbc08cee-9440-4120-b61d-c15ee06965fd",
+          "label": "Planning",
+          "color": "bg-pink-100 text-pink-800"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "ac73cf37-a297-4b37-95ff-b81cca542c7c",
+      "name": "Consolidate Inspector bars",
+      "content": "<p>Improve Accessability, scannability and discoverability</p><p><img src=\"/images/consolidate-inspector-bars/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:49:18.846Z"
+    },
+    {
+      "id": "a1f8cc75-fdfe-4b38-965a-edd0ae622c6d",
+      "name": "undo/redo causes videos to reload, crashes sometimes",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "439bdb1f-7e00-4f9d-8755-a976d689efd9",
+      "name": "Dragging and dropping clips in the timeline doesn’t work.",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "775490b2-9887-4d4d-96a1-ae98c537a4cb",
+      "name": "Tapping the Home icon in the upper left closes the editor without confirmation",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "03f559c7-ccb6-4acc-bc77-bfead131c94c",
+      "name": "Timeline snapping is missing",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "9ce29e47-1032-4bed-b06a-0cf126a9b591",
+      "name": "Timeline stutters when two-finger pinch to change zoom level",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "267ba740-4466-45f2-a33f-88c281db8955",
+      "name": "Page overview needs double-tap to open a page. Double-tap is not a common pattern on mobile",
+      "content": "<ul><li>Should provide a separate mode for selection (could be toggled redundantly by an edit button or by long-pressing)</li><li>should provide a checkbox to select</li><li>should provide a button on each to edit after clicking once to select</li></ul>\n<p><img src=\"/images/page-overview-needs-double-tap-to-open-a-page-doub/img_7151.png\" alt=\"IMG_7151.PNG\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "6cb6616d-e511-4f95-bd50-d08e873a3411",
+      "name": "Undo affects the playhead position",
+      "content": "<p>Undo should not change the playhead position. From the user’s perspective, the playback position is a view state, not part of editing.</p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "8f5e1ff8-51a1-4512-a921-11873e85536e",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "ec903a26-6ad5-4364-ac0f-166f59197e5b",
+      "name": "Indicator in dock missing when filter/adjustments has been applied to a block",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "dbe76a0f-badd-4d7d-9fea-dcb5bfce2ecf",
+      "name": "Canvas: selection corner handles are hard to drag; often recognized as edge drag",
+      "content": "<p><img src=\"/images/canvas-selection-corner-handles-are-hard-to-drag-o/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>\n<p>Dragging a little to high or a little to far to the left would not be interpreted as a corner drag.</p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "fc83ed38-87d6-49a0-a79e-83bb36153e2a",
+      "name": "Adjustments: no easy way to undo/reset most sliders to default values",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "9a6fda14-39d0-4a7d-801f-714b1f955a50",
+      "name": "Larger system font size breaks UI Layout",
+      "content": "<p><img src=\"/images/larger-system-font-size-breaks-ui-layout/img_7152.png\" alt=\"IMG_7152.PNG\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "e49add6c-618f-4591-b741-ebc67b476f0e",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "9ad559a5-9a14-4451-b124-d8ead44a2b0d",
+      "name": "Difference between video scene and normal scene is not apparent",
+      "content": "<p>Adobe Express has only one type of scene</p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "cecacf76-6b0f-4443-8ad8-499c3a47fd95",
+      "name": "Dragging assets to timeline",
+      "content": "<ul><li>Dragging a video from the asset library to the timeline doesn’t work</li></ul>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "297d439c-05ea-423f-8250-42961dc08da8",
+      "name": "Asset Library “More” needs better label and maybe different count",
+      "content": "<ul><li>“More” is misleading if all available items are already visible</li><li>- → Hide?</li><li>“More (8)” looks like there are 8 more, but there are 8 in total</li><li>“More” → “View All”</li></ul>\n<p><img src=\"/images/asset-library-more-needs-better-label-and-maybe-di/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "bdeaa6cd-4803-4743-ae9f-7e2e782d6e4a",
+      "name": "Missing Ellipsis Menus",
+      "content": "<ul><li>Ellipsis menus could be used in more places as a “visible” context menu trigger</li></ul>\n<p><img src=\"/images/missing-ellipsis-menus/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "65d19c45-43c2-4022-b5d7-2a925b0deafd",
+      "name": "Multi-selection in timeline does not work",
+      "content": "<ul><li>Multi-select on canvas is reflected in the timeline, but the blocks cannot be moved together in the timeline</li><li>Multi-selecting is possible by shift-clicking, but drawing a selection frame in the timeline should also be possible for pro users</li></ul>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "aff49c67-9370-48f7-bce1-fc4d1c4544d8",
+      "name": "Labels should have WCAG AA Contrast",
+      "content": "<ul><li>Contrast too low for WCAG AA in some places</li></ul>\n<p><img src=\"/images/labels-should-have-wcag-aa-contrast/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>\n<p>3.28:1 (<a href=\"https://ux.stackexchange.com/questions/80881/do-disabled-buttons-still-need-to-be-contrast-compliant-for-accessibility\">may or may not be okay for disabled controls</a>)</p>\n<p><img src=\"/images/labels-should-have-wcag-aa-contrast/image-1.png\" alt=\"image 1.png\" style=\"max-width: 100%; height: auto;\" /></p>\n<p>4.11:1</p>\n<p><img src=\"/images/labels-should-have-wcag-aa-contrast/image-2.png\" alt=\"image 2.png\" style=\"max-width: 100%; height: auto;\" /></p>\n<strong>Dark theme button active state</strong>\nContrast 3.7:1, should be 4.5:1",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "a3d7b46f-5bdf-45d9-9f07-5c93d3541823",
+      "name": "Fonts dropdown not searchable",
+      "content": "<ul><li>Can’t search for fonts</li><li>Can’t type font name to jump in list</li></ul>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false,
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ]
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T12:08:07.973Z"
+    },
+    {
+      "id": "8d031790-2a1e-43f8-824d-90a54896d435",
+      "name": "Tooltips missing for dock without labels",
+      "content": "<ul><li>Tooltips missing on left sidebar, which is a problem when labels are hidden</li><li>These tooltips should have very short or no delay</li></ul>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "2c2e958e-4d5d-439d-afb7-f065e3cbae17",
+      "name": "Missing Context Menus",
+      "content": "<ul><li>Right-clicking anywhere opens browser context menu (the current behavior could be irritating for non-technical users.</li><li>- Experts would expect useful commands for canvas objects</li><li>- Context menus are great for progressive disclosure of advanced features</li></ul>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "ef80eb02-b35c-4617-a686-92af25cb01e4",
+      "name": "Truncated labels are not helpful",
+      "content": "<p><img src=\"/images/truncated-labels-are-not-helpful/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "4a084212-3cbd-44c8-bcf9-93e0bf739a09",
+      "name": "Video timeline playhead position",
+      "content": "<ul><li>Web video timeline: Mouse down and drag on timeline ruler should set playhead position</li><li>- clicking left of the 0 on the timeline ruler does not set the playhead position (should send to 0)</li><li>- clicking on right of the end on the timeline does not set the playhead position (should set to end time)</li></ul>\n<p><em>[Video: output.mp4]</em></p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "bde2baf7-2210-41ec-af9f-6ff8f0ce028d",
+      "name": "Multi-editing on canvas",
+      "content": "<ul><li>Canvas: Can’t edit the properties of multiple selected items at once</li></ul>\n<p><img src=\"/images/multi-editing-on-canvas/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "4f983f26-3c1d-41b7-8565-a7d67e93d2d1",
+      "name": "Missing Keyboard Shortcuts",
+      "content": "<ul><li>CMD + A: Select All</li><li>CMD + X:  Cut</li><li>CMD + D: Duplicate</li><li>CMD + S (opens browser save HTML page dialog)</li></ul>\n<p>(The designers have a full list that should be consulted when we decide to go forward with this.)</p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": true
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "1e9f0bef-49f6-4bc3-b5f6-43f2257f7dc3",
+      "name": "Animation Options hard to discover",
+      "content": "<ul><li>The Animations button is not very discoverable.</li></ul>\n<p><img src=\"/images/animation-options-hard-to-discover/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>\n<ul><li>“Presets → Select” seems very technical for an amateur</li><li>This may be a strategic issue when prospective clients explore the feature set.</li><li>- It could also be in the canvas menu</li><li>- It could be in the context menu on right-click (on canvas and timeline)</li><li>- It could sit next to the play button in the timeline</li></ul>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "eefaa389-768c-4a6b-8e4a-27f866f4ae94",
+      "name": "Asset Library “More” is hard to see",
+      "content": "<ul><li>“More” doesn’t look like a button</li></ul>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": true
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "953ebeee-d6e7-491d-9746-9647172f0fd3",
+      "name": "Dragging between foreground and background in the timeline doesn’t work",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "8f5e1ff8-51a1-4512-a921-11873e85536e",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "96ec8b57-29a9-4c2f-b29d-0008056dd63d",
+      "name": "Tooltips delay shorter",
+      "content": "<ul><li>Delay should be shorter</li><li>Delay must be removed and the tooltip must be shown immediately when hovering something else after a tooltip is already shown</li></ul>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "e38e4eff-a43f-4bbb-9a04-dd1510e49135",
+      "name": "Action is in a different part of the UI than the result",
+      "content": "<ul><li>Spatial model: When the inspector is configured to appear on the right side UI, panels are sometimes opened on the opposite side of the viewport.</li><li>- Background-Button in the timeline on the left opens panel on the right.</li><li>- Animations button in the inspector on the right opens panel on the left.</li><li>- → Having in-context popovers should be explored and would be less irritating.</li></ul>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "985e060e-654c-4c7c-bbc5-7901c092167b",
+      "name": "Preview mode seems unreliable",
+      "content": "<ul><li>When in Preview mode</li><li>- You can add assets that will be editable</li><li>- The Background button in the timeline is available in Preview mode, which it shouldn’t be</li></ul>\n<p>→ Preview mode should hide all editing controls</p>\n<ul><li>The preview mode needs more prominent indicators. It locks the interface in a mode but doesn’t provide a highly discoverable way to get out of the mode. Also the sidebar has a welcome text, but should probably have a “it is locked because preview mode” message</li></ul>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "3e64d080-4727-4945-b5a9-f5af9b2b25a1",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "5169a17e-757b-412b-a7ff-e897ce7df50a",
+      "name": "Undo with cmd+Z keyboard shortcut while editing text doesn’t work",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "fdd01ff1-98de-4814-a1e6-1680709685f9",
+      "name": "Blue in navigation bar is inconsistent",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "e49add6c-618f-4591-b741-ebc67b476f0e",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "67005c1c-cb1f-42b5-bd48-03b7e23392c1",
+      "name": "Text editing does not feel native",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "3f5d2adf-1966-4c17-80b2-4343be9b1347",
+      "name": "Dock contains too many items to work with horizontal scrolling",
+      "content": "<p>Horizontal scrolling is highly inefficient, because only a handful of items are visible at the same time.</p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "a86dd34a-1bae-463f-a914-21f6c6bf1fae",
+      "name": "Adjustments panel is bland with just a set of sliders",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "e49add6c-618f-4591-b741-ebc67b476f0e",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "915ec914-ebd7-4227-b23a-6e038c0d7039",
+      "name": "Context menu missing",
+      "content": "<p>We should explore context menus to make features more discoverable</p>\n<ul><li>Long-press</li><li>Ellipsis menu (e.g. in canvas menu)</li></ul>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "f66264fb-9291-4356-bfe8-be47579cac63",
+      "name": "High latency; Doesn’t feel snappy",
+      "content": "<ul><li>Loading the editor</li><li>Undo/redo</li><li>- Expand / Collapse timeline stutters</li></ul>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "ead46b29-d006-43b8-bfb7-ac0dca69eb43",
+      "name": "Doesn’t show audio waveforms yet",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "e49add6c-618f-4591-b741-ebc67b476f0e",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "8346ea40-b233-4f7a-a1ee-e7384c575a26",
+      "name": "Some of the dock actions (split, clip) only make sense when the timeline is visible",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "9ce45226-64af-4af1-85b5-02cadfec3eae",
+      "name": "Page overview should allow drag-and-drop to reorder",
+      "content": "<p><img src=\"/images/page-overview-should-allow-drag-and-drop-to-reorde/img_7151.png\" alt=\"IMG_7151.PNG\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "eae26f6d-78d5-484f-abbe-bea62d39fcd1",
+      "name": "Line height, paragraph spacing and letter spacing don’t provide any orientation, so it’s hard to set the same value to two different text boxes",
+      "content": "<p><img src=\"/images/line-height-paragraph-spacing-and-letter-spacing-d/screenshot_20250218-161232.png\" alt=\"Screenshot_20250218-161232.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "60435b21-4b01-47b4-bcc9-c59311e2ef4b",
+      "name": "Chevron should be a Done button",
+      "content": "<p>It should have  a primary appearance (tint color/blue) to make it stand out</p>\n<p><img src=\"/images/chevron-should-be-a-done-button/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "e88fd5ec-2e3b-4967-9094-5d4aded38c84",
+      "name": "Timeline is too complex for basic video editing",
+      "content": "<ul><li>Possible improvements</li><li>- A single-track timeline</li><li>- a mini time slider to visualize and jump playback</li></ul>\n<p>See VE.SDK for a simpler solution.</p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "4498c7e2-43ba-406c-936c-fa8c45bbbd99",
+      "name": "Opacity slider gives no feedback, making it hard to set the same value to two different blocks",
+      "content": "<p>Only 100% and 0% can be set confidently</p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "cf935fed-fcc1-4dcc-a4a9-32dabb669a84",
+      "name": "Page swiping needs to react more fine-grained to velocity (should feel like in the Photos app)",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "ce53e2b8-927f-4802-a4b1-3af4ce8017e2",
+      "name": "Slider for paragraph spacing doesn’t snap to 0 (it’s impossible to get the default spacing back)",
+      "content": "<p><img src=\"/images/shared/screenshot_20250218-161232.png\" alt=\"Screenshot\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "95314a4e-8f37-43e8-98ae-f214d2c90d08",
+      "name": "Asset Library needs more diverse item appearances",
+      "content": "<ul><li>Assets in Library all look almost identical across categories. It requires thinking to understand the difference between audio and images, for example</li></ul>\n<p><img src=\"/images/asset-library-needs-more-diverse-item-appearances/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>\n<p><img src=\"/images/asset-library-needs-more-diverse-item-appearances/image-1.png\" alt=\"image 1.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "a3903ba9-b2d6-44e4-ae41-44e71a527768",
+      "name": "Grouping blocks doesn’t work in video scenes",
+      "content": "",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "8f5e1ff8-51a1-4512-a921-11873e85536e",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "22004661-78ed-49b5-8fad-12e1323680ae",
+      "name": "Pasting from system clipboard doesn’t work",
+      "content": "",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "8f5e1ff8-51a1-4512-a921-11873e85536e",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "224e3518-9a80-44ca-b7d9-1ef613665728",
+      "name": "Video timeline playback keyboard shortcut not working consistently",
+      "content": "<ul><li>Pressing space doesn’t start playback if e.g. animation tile is focused</li></ul>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "b9c82b31-d87a-437f-b221-3d2878b93688",
+      "name": "Text Inspector: Slider for letter spacing doesn’t snap to 0 (it’s impossible to get the font’s default spacing back)",
+      "content": "<p><img src=\"/images/shared/screenshot_20250218-161232.png\" alt=\"Screenshot\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "4a02a1d3-2e34-43d0-a518-e97467584bcd",
+      "name": "Animations are not previewed",
+      "content": "<ul><li>Animations should be previewed on the selected block when hovering the animation in the asset library</li><li>The portion that the fade-in or fade-out would be applied to could be looped as a preview</li></ul>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "660b5927-4412-4dcc-99fd-227dd1e30b1f",
+      "name": "Escape should always exit a mode (e.g. Crop mode)",
+      "content": "",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "8ecdbf3c-4124-43d4-a14b-c6bcb391d9d2",
+      "name": "Page orientation button looks like a lock",
+      "content": "<p><img src=\"/images/page-orientation-button-looks-like-a-lock/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "f981c235-908c-4945-a6dc-5df3936232af",
+      "name": "Canvas jumps on expand / collapse sidebar",
+      "content": "<p><em>[Video: jump.mp4]</em></p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "e49add6c-618f-4591-b741-ebc67b476f0e",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "02a7eb64-1bb7-4e51-8097-f9b6b75b6e97",
+      "name": "Option-drag should duplicate",
+      "content": "<p>Option-dragging a block on canvas while holding the option key should duplicate it and drag the copy.</p>\n<p>This pattern has existed in professional graphic design tools (Adobe suite) and in office tools for broader audiences (Apple Keynote) for may years.</p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "627ad821-0161-4268-8791-48e001780cfe",
+      "name": "Inspector text input behavior does not meet expectations",
+      "content": "<ul><li>Entering a value in a text box doesn’t need to live-update the value on the canvas (this is for Pro users; live updating makes sense for</li><li>Escape should restore the previous value of the input box if it was not live-updated</li><li>Enter should finish editing an input box and remove the focus</li><li>- Currently, the canvas is updated on every change. This is especially jarring when resizing page dimensions.</li></ul>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "7075a82b-bcd9-4a2e-a414-848927722ad1",
+      "name": "Asset library drag and drop always centered on canvas and the size is unpredictable",
+      "content": "<p>When dragging an asset from the library, it is added to the center of the canvas, not where it was dropped</p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "8411f06a-9399-45cc-8b26-847cd6caf472",
+      "name": "“Background” button in timeline is not explicit enough",
+      "content": "<ul><li>It’s not clear that this Background button belongs to the scene background</li><li>- Maybe “Page Background” is clearer?</li></ul>\n<p><img src=\"/images/background-button-in-timeline-is-not-explicit-enou/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "b5e5049f-878b-4d18-880d-a9a442ec40ec",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "f57610a8-e77f-45de-afba-08f45bf28a65",
+      "name": "better contextual positioning of page options",
+      "content": "<p><img src=\"/images/better-contextual-positioning-of-page-options/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "aebc8c70-f1ad-4468-9faf-7f6ec0ad21f7",
+      "name": "Improve timeline drag and drop",
+      "content": "<p>When dropping an asset into the timeline currently it is dropped at the playhead position. It would be better ux if the asset would have a preview ghost if it is being dropped straight into the timeline, instead of the canvas.</p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "81c97864-3c07-4445-b5bf-9ec4f2d1e460",
+      "name": "Different Dock Hover",
+      "content": "<p>Our dock hover should only hover the icons to save space. Also Hover could include labels for configs where not labels are visible by default.</p>\n<p><img src=\"/images/different-dock-hover/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "22c7dd2d-791d-401f-a269-f75ee17000b5",
+      "name": "Timeline should be dismissed with an interactive drag",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "120b2d59-2fd6-45c6-a1d8-2e13de565fb3",
+      "name": "Timeline should not show a horizontal scrollbar",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "e49add6c-618f-4591-b741-ebc67b476f0e",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "7c059f93-54f7-4302-b8f1-b60913529827",
+      "name": "Page overview would be easier to understand with a zoom transition",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "7adfc15d-dc31-4896-90f2-6f1a7f4041f1",
+      "name": "Reorder screen: Long-press takes too long to activate",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "879adbbe-e07e-45e5-9673-f386082f7df9",
+      "name": "Canvas menu: all options could be shown at once (like on Android)",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "7e0a7b93-a4db-424e-9319-3bff36fe2592",
+      "name": "Add Audio button in timeline should be sticky (like on Android)",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "ac9fbf0d-4372-4cff-9e23-ed8607bd3b1b",
+      "name": "Allow Shift key to keep line horizontal or vertical",
+      "content": "",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "b9a9b507-3953-4837-ae37-c7f1e066f765",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "61624916-e0aa-42a2-b9bc-0931702a3f62",
+      "name": "Color Palette: Hex codes should be accepted with or without #",
+      "content": "<ul><li>all pasting should trim whitespace and units as well</li></ul>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "7b9668cf-9fd4-4a5a-8378-e4538a44e418",
+      "name": "Display canvas rulers and allow adding guides",
+      "content": "<p>Designing multi-page layouts with consistent appearance is hard without having global guides</p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "0882767c-d980-40bc-8912-13e05c0896d1",
+      "name": "CMD + Click should immediately select the deepest item in the hierarchy",
+      "content": "",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "79763aea-7bca-4dc0-b814-cc3424ed19b5",
+      "name": "Color palette should allow adding custom colors manually",
+      "content": "",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "4b435a34-7a49-4625-ace8-92343f79ff0b",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "d7c252aa-16b1-4435-9c6e-096fcc44bfa1",
+      "name": "The Document label can be double-clicked, but renaming doesn’t stick",
+      "content": "<p><img src=\"/images/the-document-label-can-be-double-clicked-but-renam/image.png\" alt=\"image.png\" style=\"max-width: 100%; height: auto;\" /></p>\n<p>(Maybe a bug in Studio)</p>",
+      "properties": {
+        "832fa860-6242-4001-9e23-4e335426ac2a": "0cdca7c8-5245-4301-920a-fb0fa94039c1",
+        "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": "19e55eb3-7fa5-4bb7-8276-bea38407b62c",
+        "e4e89302-f710-49af-bc3f-0f628c7266e7": [
+          "548f1d68-879e-42a2-8e63-ee73fa1c5d91",
+          "258f4878-f4de-4d22-97cb-6bad73235897"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "2b44a2f3-4840-47f8-b605-21a293a489c3",
+      "name": "Text Style switching Web and Mobile",
+      "content": "",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "e0cafb84-d2da-4afd-b4f9-55fdb317ab84",
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "8f5e1ff8-51a1-4512-a921-11873e85536e",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1"
+        ],
+        "2d129e19-d695-4315-ac17-a663e50e452c": false
+      },
+      "createdAt": "2026-01-22T11:43:09.289Z",
+      "updatedAt": "2026-01-22T11:43:09.289Z"
+    },
+    {
+      "id": "f2080c50-26f7-4a56-9c9c-9733ece84e10",
+      "name": "Better Fallbacks and actual Asset Names",
+      "content": "",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.938Z",
+      "updatedAt": "2026-01-22T12:14:02.938Z"
+    },
+    {
+      "id": "ccb94e88-eece-4799-84c6-03eebbc657ed",
+      "name": "Layerlist",
+      "content": "<p>Compact layer panel with block previews for quick selection and reordering</p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://github.com/imgly/ubq/pull/10130\">https://github.com/imgly/ubq/pull/10130</a></p>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.938Z",
+      "updatedAt": "2026-01-22T12:37:48.361Z"
+    },
+    {
+      "id": "9943d7e2-59df-429d-a88a-25c679069c7c",
+      "name": "Improved Selection Frame Handle Hiding Behaviour",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10162\">https://github.com/imgly/ubq/pull/10162</a>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "bbcdbb10-0b7e-4015-a6a2-4031a715caf3"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.939Z",
+      "updatedAt": "2026-01-22T12:14:02.939Z"
+    },
+    {
+      "id": "44606aae-0553-4541-9612-24bd0d67f934",
+      "name": "Native Eyedropper (Chrome)",
+      "content": "",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.939Z",
+      "updatedAt": "2026-01-22T12:14:02.939Z"
+    },
+    {
+      "id": "942fd97d-e934-4c89-84bd-9b14b43eb2a7",
+      "name": "Timeline Overflow Handling & Hugging",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10282\">https://github.com/imgly/ubq/pull/10282</a>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.939Z",
+      "updatedAt": "2026-01-22T12:14:02.939Z"
+    },
+    {
+      "id": "65947576-efc5-4a7a-a13d-98a31e28bd3c",
+      "name": "Update Orientation Toggle Icon",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10276\">https://github.com/imgly/ubq/pull/10276</a>\n<p>Might need to run the Figma icon script here.</p>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.940Z",
+      "updatedAt": "2026-01-22T12:14:02.940Z"
+    },
+    {
+      "id": "b2abb671-1f61-4bef-ba74-ddd47c8d516c",
+      "name": "Change Page Shape",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10915\">https://github.com/imgly/ubq/pull/10915</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.940Z",
+      "updatedAt": "2026-01-22T12:14:02.940Z"
+    },
+    {
+      "id": "ffe23746-6492-4313-ae05-5c0897ef98a9",
+      "name": "Replace Block Shape",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10796\">https://github.com/imgly/ubq/pull/10796</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.940Z",
+      "updatedAt": "2026-01-22T12:14:02.940Z"
+    },
+    {
+      "id": "01ffad2a-6383-456d-a526-a3cfca3397f9",
+      "name": "Drop Layer Position (when timeline is zoomed and scrolled)",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10746\">https://github.com/imgly/ubq/pull/10746</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.940Z",
+      "updatedAt": "2026-01-22T12:14:02.940Z"
+    },
+    {
+      "id": "23bcab1c-6026-474f-a631-5af108ae1021",
+      "name": "Remove Overlay behind drop layer",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10702\">https://github.com/imgly/ubq/pull/10702</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.941Z",
+      "updatedAt": "2026-01-22T12:14:02.941Z"
+    },
+    {
+      "id": "289f5830-b1bc-41f4-9022-c0b6ac75bd49",
+      "name": "Frame-by-Frame Navigation",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10671\">https://github.com/imgly/ubq/pull/10671</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.941Z",
+      "updatedAt": "2026-01-22T12:14:02.941Z"
+    },
+    {
+      "id": "7af0b2b9-2937-4692-a785-5e90f110f2f7",
+      "name": "Prevent playhead to jump on selection",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10145\">https://github.com/imgly/ubq/pull/10145</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.941Z",
+      "updatedAt": "2026-01-22T12:14:02.941Z"
+    },
+    {
+      "id": "e3605214-2da7-4cf1-b110-46d257408891",
+      "name": "Canvas Add Page Button",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10233\">https://github.com/imgly/ubq/pull/10233</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.941Z",
+      "updatedAt": "2026-01-22T12:14:02.941Z"
+    },
+    {
+      "id": "eddb671a-05a7-4b27-be12-fbdaf7ca6585",
+      "name": "Improved Position Dropdown",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10227\">https://github.com/imgly/ubq/pull/10227</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.942Z",
+      "updatedAt": "2026-01-22T12:14:02.942Z"
+    },
+    {
+      "id": "e6ec0f53-654c-4a79-8c8c-f79528c7caa8",
+      "name": "Hide UI and Selection Frame in Eyedropper Mode",
+      "content": "<p>New PR (reuse is playing)</p>\n<a href=\"https://github.com/imgly/ubq/pull/10539\">https://github.com/imgly/ubq/pull/10539</a>\n<p>Old PR</p>\n<a href=\"https://github.com/imgly/ubq/pull/10278\">https://github.com/imgly/ubq/pull/10278</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.942Z",
+      "updatedAt": "2026-01-22T12:14:02.942Z"
+    },
+    {
+      "id": "2629d0f2-f1b8-4d68-af74-efbfb4341b96",
+      "name": "Animated Effects",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10216\">https://github.com/imgly/ubq/pull/10216</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "bbcdbb10-0b7e-4015-a6a2-4031a715caf3",
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.942Z",
+      "updatedAt": "2026-01-22T12:14:02.942Z"
+    },
+    {
+      "id": "8fc43758-cc9f-4ae8-a370-2070d3615820",
+      "name": "limit text frame growth to page boundaries",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/11083\">https://github.com/imgly/ubq/pull/11083</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "bbcdbb10-0b7e-4015-a6a2-4031a715caf3"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.942Z",
+      "updatedAt": "2026-01-22T12:14:02.942Z"
+    },
+    {
+      "id": "e594b621-a6a3-48b5-ba8d-a56fbe16708d",
+      "name": "Multiediting",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/9858\">https://github.com/imgly/ubq/pull/9858</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.942Z",
+      "updatedAt": "2026-01-22T12:14:02.942Z"
+    },
+    {
+      "id": "513add1a-65de-48d7-9afc-cb9618ba9a7b",
+      "name": "Convert legacy Filters & Effects to Asset Source",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/9934\">https://github.com/imgly/ubq/pull/9934</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.943Z",
+      "updatedAt": "2026-01-22T12:14:02.943Z"
+    },
+    {
+      "id": "df5e5b77-38c4-4969-a458-ec79275b2d8b",
+      "name": "Additive Effects and Filters",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10264\">https://github.com/imgly/ubq/pull/10264</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.943Z",
+      "updatedAt": "2026-01-22T12:14:02.943Z"
+    },
+    {
+      "id": "80b3690f-ab5d-4c22-a53d-e17647675110",
+      "name": "Quick Change Color Popover",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/9970\">https://github.com/imgly/ubq/pull/9970</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.943Z",
+      "updatedAt": "2026-01-22T12:14:02.943Z"
+    },
+    {
+      "id": "c9980abd-93c9-4ff2-bacf-7f74239512b3",
+      "name": "Placeholder Mode Toggle",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10277\">https://github.com/imgly/ubq/pull/10277</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.943Z",
+      "updatedAt": "2026-01-22T12:14:02.943Z"
+    },
+    {
+      "id": "1df1e07e-a4f0-45b4-9e2e-6b9d35f3f743",
+      "name": "Selection Colors",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/9921\">https://github.com/imgly/ubq/pull/9921</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.944Z",
+      "updatedAt": "2026-01-22T12:14:02.944Z"
+    },
+    {
+      "id": "11f1f670-b1b6-4a8d-8faa-5aa977676dac",
+      "name": "Hide UI when Eyedropper is Active",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10278\">https://github.com/imgly/ubq/pull/10278</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "bbcdbb10-0b7e-4015-a6a2-4031a715caf3",
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.944Z",
+      "updatedAt": "2026-01-22T12:14:02.944Z"
+    },
+    {
+      "id": "0fb04c98-43e7-49f4-a50d-1ad633de3536",
+      "name": "Custom Eyedropper (Firefox, Safari)",
+      "content": "",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "bbcdbb10-0b7e-4015-a6a2-4031a715caf3",
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.944Z",
+      "updatedAt": "2026-01-22T12:14:02.944Z"
+    },
+    {
+      "id": "def9c449-9e5e-4cec-bbcd-684e04b2d36d",
+      "name": "Timeline Multiselect",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/10147\">https://github.com/imgly/ubq/pull/10147</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.944Z",
+      "updatedAt": "2026-01-22T12:14:02.944Z"
+    },
+    {
+      "id": "925e5fce-8ffb-4a30-a256-7b6c9f3a73e9",
+      "name": "Fix Font Auto Size UX",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/9081\">https://github.com/imgly/ubq/pull/9081</a>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.944Z",
+      "updatedAt": "2026-01-22T12:14:02.944Z"
+    },
+    {
+      "id": "d2ce6a15-2eb5-4a29-8eff-d4fd3507226f",
+      "name": "Delete textblocks when empty",
+      "content": "<a href=\"https://github.com/imgly/ubq/pull/11084\">https://github.com/imgly/ubq/pull/11084</a>",
+      "properties": {
+        "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": "ce133d0a-c401-417f-9a9a-8138cfe96dbe",
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.945Z",
+      "updatedAt": "2026-01-22T12:14:02.945Z"
+    },
+    {
+      "id": "bb0580d9-5afd-4443-93dc-eeeeac15ef02",
+      "name": "Starter Kit Configs",
+      "content": "<ul><li>[ ]  update with latest designs</li><li>[ ]  define what assets should be included</li><li>[ ]  potentially vibecode the config</li></ul>",
+      "properties": {
+        "0e907eab-018f-4e5c-b52a-00ca4b34ce73": [
+          "f4085e1f-c991-452b-8a50-a31c7b28a5d9"
+        ],
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:14:02.945Z",
+      "updatedAt": "2026-01-22T12:14:02.945Z"
+    },
+    {
+      "id": "17f05ce1-ee52-4134-ba32-fa3fde7cd2aa",
+      "name": "Tabs for Panels",
+      "content": "<p>Tabbed navigation for inspector panels (Animation IN/OUT/LOOP sections)</p>",
+      "properties": {},
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:33:22.054Z"
+    },
+    {
+      "id": "a4933ca2-ab62-47d5-a2a9-7dbb0591ac8b",
+      "name": "UI for Shape Selection",
+      "content": "<p>Shape picker aligned with Fill/Color panel logic</p>",
+      "properties": {},
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:33:22.054Z"
+    },
+    {
+      "id": "6bb60f96-1fdc-4185-8378-a525f95e65a3",
+      "name": "Gradient presets as library assets",
+      "content": "<p>Gradient presets as library assets</p>",
+      "properties": {},
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:34:09.375Z"
+    },
+    {
+      "id": "70d81a92-3360-40e0-aaf0-aa074df1dbe0",
+      "name": "Updated Color/Fill Panel",
+      "content": "<p>Reduced click depth for color and fill editing</p>",
+      "properties": {},
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:33:22.054Z"
+    },
+    {
+      "id": "0c9b64e9-89b0-443e-8ccd-0f4635ba19de",
+      "name": "Text Editing UI Enhancements",
+      "content": "<p>Task-oriented sheets for Font, Size, Color, and Format to reduce cognitive load</p>",
+      "properties": {
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1",
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ]
+      },
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:35:49.336Z"
+    },
+    {
+      "id": "863207c5-98ee-4bb2-8a6e-f0fc3e937ae3",
+      "name": "Crop UI Enhancements",
+      "content": "<p>Portrait/landscape toggles, 'Original' ratio locking, focus-retaining resizing</p>",
+      "properties": {},
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:33:22.054Z"
+    },
+    {
+      "id": "06cdd67b-1626-4ac2-84f7-15e9ae40b36f",
+      "name": "Inspector Bar Consolidation",
+      "content": "<p>Grouping related controls into logical dropdowns (e.g., Appearance)</p>",
+      "properties": {
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:36:25.838Z"
+    },
+    {
+      "id": "ba7e3134-84b8-4c9f-9428-df06f547fc93",
+      "name": "New Core UI Components",
+      "content": "<p>Outline Buttons, icon-focused Hover logic</p>",
+      "properties": {
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:36:23.637Z"
+    },
+    {
+      "id": "989084ac-ac94-4230-8cb7-0b641f3a06fb",
+      "name": "Toggle Switches & Steppers",
+      "content": "<p>Precision input controls for fine-tuning values (opacity, scale, timing)</p>",
+      "properties": {
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1",
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:36:21.468Z"
+    },
+    {
+      "id": "bddd8d38-fd32-483e-b5b9-d8ad671f672d",
+      "name": "Slider with Number Input",
+      "content": "<p>Combined slider and numeric input for continuous value ranges</p>",
+      "properties": {
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1",
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ]
+      },
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:36:17.851Z"
+    },
+    {
+      "id": "d472b95b-92b4-432d-a838-fca85593fc29",
+      "name": "X-Y Axis Controls",
+      "content": "<p>Intuitive 2D coordinate controls for effect parameters (blur focal points, shadow offsets)</p>",
+      "properties": {
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:36:13.216Z"
+    },
+    {
+      "id": "6c94d2f4-e043-4616-aa2d-2b92cb678084",
+      "name": "Reducing complexity in the video timeline",
+      "content": "<p>Focus on 'foreground-first' modes that hide advanced features by default while remaining accessible to power users. UI/UX research and prototyping.</p>",
+      "properties": {
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:36:09.648Z"
+    },
+    {
+      "id": "feebb89d-d20f-48bd-9973-6021b6b5b1e1",
+      "name": "Colorpicker default to CMYK as an option",
+      "content": "",
+      "properties": {
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e"
+        ]
+      },
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:35:59.528Z"
+    },
+    {
+      "id": "9d920a29-298e-44d4-be9f-d7c1ceb754b6",
+      "name": "Text Font Picker/Chooser/Text Style switching",
+      "content": "",
+      "properties": {
+        "36162a3d-db0a-4753-a6da-d55ea8c4b818": [
+          "8f5e1ff8-51a1-4512-a921-11873e85536e",
+          "b8e23ad3-63c8-4cf2-843c-552775dd03f1",
+          "dfe4ac25-0973-40f8-98f4-ca91cfd36230"
+        ]
+      },
+      "createdAt": "2026-01-22T12:33:22.054Z",
+      "updatedAt": "2026-01-22T12:33:22.054Z"
+    }
+  ],
+  "filters": [],
+  "sorts": [],
+  "groupBy": null,
+  "columnOrder": [
+    "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e",
+    "name",
+    "832fa860-6242-4001-9e23-4e335426ac2a",
+    "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913",
+    "e4e89302-f710-49af-bc3f-0f628c7266e7",
+    "36162a3d-db0a-4753-a6da-d55ea8c4b818",
+    "2d129e19-d695-4315-ac17-a663e50e452c",
+    "0e907eab-018f-4e5c-b52a-00ca4b34ce73"
+  ],
+  "nameColumnLabel": "Name",
+  "columnWidths": {
+    "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e": 100,
+    "2d129e19-d695-4315-ac17-a663e50e452c": 100,
+    "name": 545,
+    "832fa860-6242-4001-9e23-4e335426ac2a": 137,
+    "adc3e4a3-d52c-4bb7-bbb2-477ed08a1913": 115
+  }
+}

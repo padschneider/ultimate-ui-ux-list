@@ -1,13 +1,15 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useMemo } from 'react';
 import { Plus, MoreHorizontal, Trash2, ChevronDown, ChevronRight } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useDatabase } from '@/store/database-context';
 import { PropertyHeader } from './property-header';
+import { NameHeader } from './name-header';
 import { CellRenderer } from './cell-renderer';
 import { ViewControls } from './view-controls';
 import { ItemSidebar } from './item-sidebar';
@@ -28,33 +30,48 @@ const DEFAULT_COLUMN_WIDTH = 180;
 const MIN_COLUMN_WIDTH = 100;
 
 export function DatabaseTable() {
-  const { database, addItem, updateItemProperty, deleteItem, addProperty, getGroupedItems } = useDatabase();
-  const [selectedItem, setSelectedItem] = useState<DatabaseItem | null>(null);
+  const { database, addItem, updateItemProperty, deleteItem, addProperty, reorderColumns, setNameColumnLabel, setColumnWidth, getGroupedItems } = useDatabase();
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // Look up the current item from database to get fresh data
+  const selectedItem = selectedItemId ? database.items.find(item => item.id === selectedItemId) ?? null : null;
   const [addPropertyOpen, setAddPropertyOpen] = useState(false);
   const [newPropertyName, setNewPropertyName] = useState('');
   const [newPropertyType, setNewPropertyType] = useState<PropertyType>('text');
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
-  const [columnWidths, setColumnWidths] = useState<Record<string, number>>({});
+  const [draggedColumnIndex, setDraggedColumnIndex] = useState<number | null>(null);
+  const [dragOverColumnIndex, setDragOverColumnIndex] = useState<number | null>(null);
   const resizingRef = useRef<{ columnId: string; startX: number; startWidth: number } | null>(null);
 
   const groupedItems = getGroupedItems();
   const isGrouped = database.groupBy !== null;
 
+  // Get ordered columns from columnOrder
+  const orderedColumns = useMemo(() => {
+    return database.columnOrder.map(colId => {
+      if (colId === 'name') {
+        return { id: 'name', type: 'name' as const };
+      }
+      const property = database.properties.find(p => p.id === colId);
+      return property ? { id: colId, type: 'property' as const, property } : null;
+    }).filter(Boolean) as ({ id: string; type: 'name' } | { id: string; type: 'property'; property: typeof database.properties[0] })[];
+  }, [database.columnOrder, database.properties]);
+
   const getColumnWidth = (columnId: string, isName = false) => {
-    return columnWidths[columnId] ?? (isName ? DEFAULT_NAME_WIDTH : DEFAULT_COLUMN_WIDTH);
+    return database.columnWidths[columnId] ?? (isName ? DEFAULT_NAME_WIDTH : DEFAULT_COLUMN_WIDTH);
   };
 
   const handleResizeStart = useCallback((e: React.MouseEvent, columnId: string, isName = false) => {
     e.preventDefault();
-    const startWidth = getColumnWidth(columnId, isName);
+    const startWidth = database.columnWidths[columnId] ?? (isName ? DEFAULT_NAME_WIDTH : DEFAULT_COLUMN_WIDTH);
     resizingRef.current = { columnId, startX: e.clientX, startWidth };
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!resizingRef.current) return;
       const delta = e.clientX - resizingRef.current.startX;
       const newWidth = Math.max(MIN_COLUMN_WIDTH, resizingRef.current.startWidth + delta);
-      setColumnWidths((prev) => ({ ...prev, [resizingRef.current!.columnId]: newWidth }));
+      setColumnWidth(resizingRef.current.columnId, newWidth);
     };
 
     const handleMouseUp = () => {
@@ -69,7 +86,7 @@ export function DatabaseTable() {
     document.addEventListener('mouseup', handleMouseUp);
     document.body.style.cursor = 'col-resize';
     document.body.style.userSelect = 'none';
-  }, [columnWidths]);
+  }, [database.columnWidths, setColumnWidth]);
 
   const handleAddProperty = () => {
     if (newPropertyName.trim()) {
@@ -81,7 +98,7 @@ export function DatabaseTable() {
   };
 
   const handleItemClick = (item: DatabaseItem) => {
-    setSelectedItem(item);
+    setSelectedItemId(item.id);
     setSidebarOpen(true);
   };
 
@@ -97,61 +114,116 @@ export function DatabaseTable() {
     });
   };
 
+  const handleDragStart = (e: React.DragEvent, index: number) => {
+    setDraggedColumnIndex(index);
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(index));
+  };
+
+  const handleDragOver = (e: React.DragEvent, index: number) => {
+    e.preventDefault();
+    if (draggedColumnIndex !== null && draggedColumnIndex !== index) {
+      setDragOverColumnIndex(index);
+    }
+  };
+
+  const handleDragLeave = () => {
+    setDragOverColumnIndex(null);
+  };
+
+  const handleDrop = (e: React.DragEvent, toIndex: number) => {
+    e.preventDefault();
+    if (draggedColumnIndex !== null && draggedColumnIndex !== toIndex) {
+      reorderColumns(draggedColumnIndex, toIndex);
+    }
+    setDraggedColumnIndex(null);
+    setDragOverColumnIndex(null);
+  };
+
+  const handleDragEnd = () => {
+    setDraggedColumnIndex(null);
+    setDragOverColumnIndex(null);
+  };
+
   const renderTableContent = (items: DatabaseItem[]) => (
     <>
       {items.map((item) => (
         <TableRow key={item.id} className="group">
-          {/* Name column */}
-          <TableCell
-            className="font-medium"
-            style={{ width: getColumnWidth('name', true), minWidth: getColumnWidth('name', true), maxWidth: getColumnWidth('name', true) }}
-          >
-            <div className="flex items-center gap-2">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-6 w-6 shrink-0 opacity-0 group-hover:opacity-100"
-                  >
-                    <MoreHorizontal className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start">
-                  <DropdownMenuItem onClick={() => handleItemClick(item)}>
-                    Open
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    className="text-destructive focus:text-destructive"
-                    onClick={() => deleteItem(item.id)}
-                  >
-                    <Trash2 className="h-4 w-4 mr-2" />
-                    Delete
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-              <button
-                className="text-left hover:underline cursor-pointer truncate"
-                onClick={() => handleItemClick(item)}
-              >
-                {item.name || 'Untitled'}
-              </button>
-            </div>
-          </TableCell>
-
-          {/* Property columns */}
-          {database.properties.map((property) => (
-            <TableCell
-              key={property.id}
-              style={{ width: getColumnWidth(property.id), minWidth: getColumnWidth(property.id), maxWidth: getColumnWidth(property.id) }}
-            >
-              <CellRenderer
-                property={property}
-                value={item.properties[property.id]}
-                onChange={(value) => updateItemProperty(item.id, property.id, value)}
-              />
-            </TableCell>
-          ))}
+          {/* Render columns based on columnOrder */}
+          {orderedColumns.map((col) => {
+            if (col.type === 'name') {
+              return (
+                <TableCell
+                  key="name"
+                  className="font-medium"
+                  style={{ width: getColumnWidth('name', true), minWidth: getColumnWidth('name', true), maxWidth: getColumnWidth('name', true) }}
+                >
+                  <div className="flex items-center gap-2">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6 shrink-0 opacity-0 group-hover:opacity-100"
+                        >
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start">
+                        <DropdownMenuItem onClick={() => handleItemClick(item)}>
+                          Open
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="text-destructive focus:text-destructive"
+                          onClick={() => deleteItem(item.id)}
+                        >
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                    <HoverCard openDelay={300} closeDelay={100}>
+                      <HoverCardTrigger asChild>
+                        <button
+                          className="text-left hover:underline cursor-pointer truncate"
+                          onClick={() => handleItemClick(item)}
+                        >
+                          {item.name || 'Untitled'}
+                        </button>
+                      </HoverCardTrigger>
+                      <HoverCardContent className="w-80 max-h-48 overflow-hidden" side="right" align="start">
+                        <div className="space-y-2">
+                          <p className="text-sm font-medium">{item.name || 'Untitled'}</p>
+                          {item.content ? (
+                            <div
+                              className="text-sm text-muted-foreground prose prose-sm max-w-none line-clamp-6 [&>*]:my-1"
+                              dangerouslySetInnerHTML={{ __html: item.content }}
+                            />
+                          ) : (
+                            <p className="text-sm text-muted-foreground italic">No content</p>
+                          )}
+                        </div>
+                      </HoverCardContent>
+                    </HoverCard>
+                  </div>
+                </TableCell>
+              );
+            } else {
+              const property = col.property;
+              return (
+                <TableCell
+                  key={property.id}
+                  style={{ width: getColumnWidth(property.id), minWidth: getColumnWidth(property.id), maxWidth: getColumnWidth(property.id) }}
+                >
+                  <CellRenderer
+                    property={property}
+                    value={item.properties[property.id]}
+                    onChange={(value) => updateItemProperty(item.id, property.id, value)}
+                  />
+                </TableCell>
+              );
+            }
+          })}
 
           {/* Empty cell for add property column */}
           <TableCell className="w-10" />
@@ -167,34 +239,61 @@ export function DatabaseTable() {
 
       {/* Table */}
       <div className="border rounded-lg overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-auto max-h-[calc(100vh-200px)]">
           <Table className="w-full table-fixed">
-            <TableHeader>
-              <TableRow>
-                <TableHead
-                  className="bg-muted/50 relative"
-                  style={{ width: getColumnWidth('name', true), minWidth: getColumnWidth('name', true) }}
-                >
-                  <span>Name</span>
-                  <div
-                    className="absolute right-0 top-0 bottom-0 w-1 cursor-col-resize hover:bg-primary/50 active:bg-primary"
-                    onMouseDown={(e) => handleResizeStart(e, 'name', true)}
-                  />
-                </TableHead>
-                {database.properties.map((property) => (
-                  <TableHead
-                    key={property.id}
-                    className="bg-muted/50 relative group"
-                    style={{ width: getColumnWidth(property.id), minWidth: getColumnWidth(property.id) }}
-                  >
-                    <PropertyHeader property={property} />
-                    <div
-                      className="absolute right-0 top-0 bottom-0 w-1 cursor-col-resize hover:bg-primary/50 active:bg-primary"
-                      onMouseDown={(e) => handleResizeStart(e, property.id)}
-                    />
-                  </TableHead>
-                ))}
-                <TableHead className="w-10 bg-muted/50">
+            <TableHeader className="sticky top-0 z-20 bg-muted">
+              <TableRow className="bg-muted shadow-[0_1px_0_0_var(--color-border)]">
+                {orderedColumns.map((col, index) => {
+                  const isDragging = draggedColumnIndex === index;
+                  const isDragOver = dragOverColumnIndex === index;
+
+                  if (col.type === 'name') {
+                    return (
+                      <TableHead
+                        key="name"
+                        className={`bg-muted relative group ${isDragging ? 'opacity-50' : ''} ${isDragOver ? 'border-l-2 border-primary' : ''}`}
+                        style={{ width: getColumnWidth('name', true), minWidth: getColumnWidth('name', true) }}
+                        draggable
+                        onDragStart={(e) => handleDragStart(e, index)}
+                        onDragOver={(e) => handleDragOver(e, index)}
+                        onDragLeave={handleDragLeave}
+                        onDrop={(e) => handleDrop(e, index)}
+                        onDragEnd={handleDragEnd}
+                      >
+                        <NameHeader
+                          name={database.nameColumnLabel}
+                          onNameChange={setNameColumnLabel}
+                        />
+                        <div
+                          className="absolute right-0 top-0 bottom-0 w-1 cursor-col-resize hover:bg-primary/50 active:bg-primary"
+                          onMouseDown={(e) => handleResizeStart(e, 'name', true)}
+                        />
+                      </TableHead>
+                    );
+                  } else {
+                    const property = col.property;
+                    return (
+                      <TableHead
+                        key={property.id}
+                        className={`bg-muted relative group ${isDragging ? 'opacity-50' : ''} ${isDragOver ? 'border-l-2 border-primary' : ''}`}
+                        style={{ width: getColumnWidth(property.id), minWidth: getColumnWidth(property.id) }}
+                        draggable
+                        onDragStart={(e) => handleDragStart(e, index)}
+                        onDragOver={(e) => handleDragOver(e, index)}
+                        onDragLeave={handleDragLeave}
+                        onDrop={(e) => handleDrop(e, index)}
+                        onDragEnd={handleDragEnd}
+                      >
+                        <PropertyHeader property={property} />
+                        <div
+                          className="absolute right-0 top-0 bottom-0 w-1 cursor-col-resize hover:bg-primary/50 active:bg-primary"
+                          onMouseDown={(e) => handleResizeStart(e, property.id)}
+                        />
+                      </TableHead>
+                    );
+                  }
+                })}
+                <TableHead className="w-10 bg-muted">
                   <Popover open={addPropertyOpen} onOpenChange={setAddPropertyOpen}>
                     <PopoverTrigger asChild>
                       <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -244,7 +343,7 @@ export function DatabaseTable() {
                     items={items}
                     isCollapsed={collapsedGroups.has(groupName)}
                     onToggle={() => toggleGroup(groupName)}
-                    colSpan={database.properties.length + 2}
+                    colSpan={orderedColumns.length + 1}
                   >
                     {renderTableContent(items)}
                   </GroupSection>
@@ -255,7 +354,7 @@ export function DatabaseTable() {
 
               {/* Add new row */}
               <TableRow>
-                <TableCell colSpan={database.properties.length + 2}>
+                <TableCell colSpan={orderedColumns.length + 1}>
                   <Button
                     variant="ghost"
                     className="w-full justify-start text-muted-foreground hover:text-foreground"
@@ -277,7 +376,7 @@ export function DatabaseTable() {
         open={sidebarOpen}
         onOpenChange={(open) => {
           setSidebarOpen(open);
-          if (!open) setSelectedItem(null);
+          if (!open) setSelectedItemId(null);
         }}
       />
     </div>
@@ -301,7 +400,7 @@ function GroupSection({
 }) {
   return (
     <>
-      <TableRow className="bg-muted/30 hover:bg-muted/40">
+      <TableRow className="bg-muted hover:bg-muted sticky top-10 z-10 border-b-0 shadow-[0_1px_0_0_var(--color-border)]">
         <TableCell colSpan={colSpan}>
           <button
             className="flex items-center gap-2 font-medium text-sm w-full text-left"

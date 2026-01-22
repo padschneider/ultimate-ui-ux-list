@@ -45,6 +45,9 @@ export interface Database {
   filters: FilterCondition[];
   sorts: SortCondition[];
   groupBy: GroupCondition | null;
+  columnOrder: string[]; // Array of column IDs ('name' for name column, property IDs for others)
+  nameColumnLabel: string; // Label for the name column (default: 'Name')
+  columnWidths: Record<string, number>; // Column ID -> width in pixels
 }
 
 export const PROPERTY_COLORS = [

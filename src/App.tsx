@@ -6,7 +6,7 @@ function App() {
   return (
     <DatabaseProvider>
       <div className="min-h-screen bg-background">
-        <div className="container mx-auto py-8 px-4">
+        <div className="w-full py-8 px-4">
           {/* Header */}
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-2">
