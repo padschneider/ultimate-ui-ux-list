@@ -308,7 +308,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
           });
         }
       )
-      // Database metadata changes
+      // Database metadata changes (excluding activeViewId which should be local to each tab)
       .on(
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'databases', filter: `id=eq.${databaseId}` },
@@ -322,7 +322,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
               description: updated.description ?? '',
               nameColumnLabel: updated.name_column_label ?? 'Name',
               columnWidths: (updated.column_widths ?? {}) as Record<string, number>,
-              activeViewId: updated.active_view_id ?? prev.activeViewId,
+              // Note: activeViewId intentionally not synced - view selection is per-tab
             };
           });
         }
