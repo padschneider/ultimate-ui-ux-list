@@ -16,6 +16,8 @@ function databaseApiPlugin(): Plugin {
             if (fs.existsSync(DATA_FILE)) {
               const data = fs.readFileSync(DATA_FILE, 'utf-8')
               res.setHeader('Content-Type', 'application/json')
+              res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate')
+              res.setHeader('Pragma', 'no-cache')
               res.end(data)
             } else {
               res.statusCode = 404
