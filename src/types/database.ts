@@ -37,16 +37,23 @@ export interface GroupCondition {
   propertyId: string;
 }
 
+export interface DatabaseView {
+  id: string;
+  name: string;
+  filters: FilterCondition[];
+  sorts: SortCondition[];
+  groupBy: GroupCondition | null;
+  columnOrder: string[]; // Array of column IDs ('name' for name column, property IDs for others)
+}
+
 export interface Database {
   id: string;
   name: string;
   description: string;
   properties: Property[];
   items: DatabaseItem[];
-  filters: FilterCondition[];
-  sorts: SortCondition[];
-  groupBy: GroupCondition | null;
-  columnOrder: string[]; // Array of column IDs ('name' for name column, property IDs for others)
+  views: DatabaseView[];
+  activeViewId: string;
   nameColumnLabel: string; // Label for the name column (default: 'Name')
   columnWidths: Record<string, number>; // Column ID -> width in pixels
 }

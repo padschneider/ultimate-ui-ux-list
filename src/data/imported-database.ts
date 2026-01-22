@@ -1,5 +1,5 @@
 // Auto-generated from Notion export - DO NOT EDIT
-import type { Database, Property, DatabaseItem } from '@/types/database';
+import type { Database, DatabaseView, Property, DatabaseItem } from '@/types/database';
 
 const statusProperty: Property = {
   "id": "c1da8b19-e2ed-4234-ac3f-4dbe40894e1e",
@@ -1563,6 +1563,15 @@ const items: Omit<DatabaseItem, 'createdAt' | 'updatedAt'>[] = [
 
 export function createImportedDatabase(): Database {
   const properties = [statusProperty, categoryProperty, priorityProperty, targetGroupProperty, platformProperty, phase1Property];
+  const defaultViewId = crypto.randomUUID();
+  const defaultView: DatabaseView = {
+    id: defaultViewId,
+    name: 'All Items',
+    filters: [],
+    sorts: [],
+    groupBy: null,
+    columnOrder: ['name', ...properties.map(p => p.id)],
+  };
   return {
     id: 'a5728b09-8dcc-4066-95bd-dd692b64f1c8',
     name: 'The Ultimate UI/UX Issue List',
@@ -1573,10 +1582,8 @@ export function createImportedDatabase(): Database {
       createdAt: new Date(),
       updatedAt: new Date(),
     })),
-    filters: [],
-    sorts: [],
-    groupBy: null,
-    columnOrder: ['name', ...properties.map(p => p.id)],
+    views: [defaultView],
+    activeViewId: defaultViewId,
     nameColumnLabel: 'Name',
     columnWidths: {},
   };

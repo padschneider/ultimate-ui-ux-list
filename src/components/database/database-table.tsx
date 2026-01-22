@@ -11,6 +11,7 @@ import { PropertyHeader } from './property-header';
 import { NameHeader } from './name-header';
 import { CellRenderer } from './cell-renderer';
 import { ViewControls } from './view-controls';
+import { ViewTabs } from './view-tabs';
 import { ItemSidebar } from './item-sidebar';
 import type { DatabaseItem, PropertyType } from '@/types/database';
 
@@ -29,7 +30,7 @@ const DEFAULT_COLUMN_WIDTH = 180;
 const MIN_COLUMN_WIDTH = 100;
 
 export function DatabaseTable() {
-  const { database, addItem, updateItemProperty, addProperty, reorderColumns, setNameColumnLabel, setColumnWidth, getGroupedItems } = useDatabase();
+  const { database, activeView, addItem, updateItemProperty, addProperty, reorderColumns, setNameColumnLabel, setColumnWidth, getGroupedItems } = useDatabase();
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -44,18 +45,18 @@ export function DatabaseTable() {
   const resizingRef = useRef<{ columnId: string; startX: number; startWidth: number } | null>(null);
 
   const groupedItems = getGroupedItems();
-  const isGrouped = database.groupBy !== null;
+  const isGrouped = activeView.groupBy !== null;
 
   // Get ordered columns from columnOrder
   const orderedColumns = useMemo(() => {
-    return database.columnOrder.map(colId => {
+    return activeView.columnOrder.map(colId => {
       if (colId === 'name') {
         return { id: 'name', type: 'name' as const };
       }
       const property = database.properties.find(p => p.id === colId);
       return property ? { id: colId, type: 'property' as const, property } : null;
     }).filter(Boolean) as ({ id: string; type: 'name' } | { id: string; type: 'property'; property: typeof database.properties[0] })[];
-  }, [database.columnOrder, database.properties]);
+  }, [activeView.columnOrder, database.properties]);
 
   const getColumnWidth = (columnId: string, isName = false) => {
     return database.columnWidths[columnId] ?? (isName ? DEFAULT_NAME_WIDTH : DEFAULT_COLUMN_WIDTH);
@@ -210,6 +211,9 @@ export function DatabaseTable() {
 
   return (
     <div className="space-y-4">
+      {/* View Tabs */}
+      <ViewTabs />
+
       {/* View Controls */}
       <ViewControls />
 

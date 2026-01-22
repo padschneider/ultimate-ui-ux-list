@@ -21,7 +21,7 @@ const FILTER_OPERATORS = [
 ];
 
 export function ViewControls() {
-  const { database, searchQuery, setSearchQuery, addFilter, removeFilter, addSort, removeSort, setGroupBy } = useDatabase();
+  const { database, activeView, searchQuery, setSearchQuery, addFilter, removeFilter, addSort, removeSort, setGroupBy } = useDatabase();
   const [filterOpen, setFilterOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
   const [groupOpen, setGroupOpen] = useState(false);
@@ -35,9 +35,9 @@ export function ViewControls() {
             <Button variant="outline" size="sm" className="h-8 gap-1">
               <Filter className="h-3.5 w-3.5" />
               Filter
-              {database.filters.length > 0 && (
+              {activeView.filters.length > 0 && (
                 <Badge variant="secondary" className="ml-1 h-5 px-1.5">
-                  {database.filters.length}
+                  {activeView.filters.length}
                 </Badge>
               )}
             </Button>
@@ -65,11 +65,11 @@ export function ViewControls() {
                 </Button>
               </div>
 
-              {database.filters.length === 0 ? (
+              {activeView.filters.length === 0 ? (
                 <p className="text-sm text-muted-foreground py-2">No filters applied</p>
               ) : (
                 <div className="space-y-2">
-                  {database.filters.map((filter, index) => (
+                  {activeView.filters.map((filter, index) => (
                     <FilterRow
                       key={index}
                       filter={filter}
@@ -89,9 +89,9 @@ export function ViewControls() {
             <Button variant="outline" size="sm" className="h-8 gap-1">
               <ArrowUpDown className="h-3.5 w-3.5" />
               Sort
-              {database.sorts.length > 0 && (
+              {activeView.sorts.length > 0 && (
                 <Badge variant="secondary" className="ml-1 h-5 px-1.5">
-                  {database.sorts.length}
+                  {activeView.sorts.length}
                 </Badge>
               )}
             </Button>
@@ -118,11 +118,11 @@ export function ViewControls() {
                 </Button>
               </div>
 
-              {database.sorts.length === 0 ? (
+              {activeView.sorts.length === 0 ? (
                 <p className="text-sm text-muted-foreground py-2">No sorts applied</p>
               ) : (
                 <div className="space-y-2">
-                  {database.sorts.map((sort, index) => (
+                  {activeView.sorts.map((sort, index) => (
                     <SortRow
                       key={index}
                       sort={sort}
@@ -142,7 +142,7 @@ export function ViewControls() {
             <Button variant="outline" size="sm" className="h-8 gap-1">
               <Layers className="h-3.5 w-3.5" />
               Group
-              {database.groupBy && (
+              {activeView.groupBy && (
                 <Badge variant="secondary" className="ml-1 h-5 px-1.5">
                   1
                 </Badge>
@@ -153,7 +153,7 @@ export function ViewControls() {
             <div className="space-y-2">
               <h4 className="text-sm font-medium">Group by</h4>
               <Select
-                value={database.groupBy?.propertyId || 'none'}
+                value={activeView.groupBy?.propertyId || 'none'}
                 onValueChange={(value) => {
                   if (value === 'none') {
                     setGroupBy(null);
@@ -180,9 +180,9 @@ export function ViewControls() {
         </Popover>
 
         {/* Active filters/sorts display */}
-        {(database.filters.length > 0 || database.sorts.length > 0 || database.groupBy) && (
+        {(activeView.filters.length > 0 || activeView.sorts.length > 0 || activeView.groupBy) && (
           <div className="flex items-center gap-1 ml-2">
-            {database.filters.map((filter, index) => {
+            {activeView.filters.map((filter, index) => {
               const property = database.properties.find((p) => p.id === filter.propertyId);
               const operatorLabel = FILTER_OPERATORS.find((op) => op.value === filter.operator)?.label?.toLowerCase() || filter.operator;
               const needsValue = !['is_empty', 'is_not_empty'].includes(filter.operator);
@@ -208,7 +208,7 @@ export function ViewControls() {
                 </Badge>
               );
             })}
-            {database.sorts.map((sort, index) => {
+            {activeView.sorts.map((sort, index) => {
               const property = database.properties.find((p) => p.id === sort.propertyId);
               return (
                 <Badge key={`sort-${index}`} variant="secondary" className="gap-1 pr-1">
@@ -224,9 +224,9 @@ export function ViewControls() {
                 </Badge>
               );
             })}
-            {database.groupBy && (
+            {activeView.groupBy && (
               <Badge variant="secondary" className="gap-1 pr-1">
-                Grouped by {database.properties.find((p) => p.id === database.groupBy?.propertyId)?.name}
+                Grouped by {database.properties.find((p) => p.id === activeView.groupBy?.propertyId)?.name}
                 <Button
                   variant="ghost"
                   size="icon"
@@ -264,12 +264,12 @@ function FilterRow({
   index: number;
   onRemove: () => void;
 }) {
-  const { database, setFilters } = useDatabase();
+  const { database, activeView, setFilters } = useDatabase();
   const property = database.properties.find((p) => p.id === filter.propertyId);
   const needsValue = !['is_empty', 'is_not_empty'].includes(filter.operator);
 
   const updateFilter = (updates: Partial<FilterCondition>) => {
-    const newFilters = [...database.filters];
+    const newFilters = [...activeView.filters];
     newFilters[index] = { ...filter, ...updates };
     setFilters(newFilters);
   };
@@ -351,10 +351,10 @@ function SortRow({
   index: number;
   onRemove: () => void;
 }) {
-  const { database, setSorts } = useDatabase();
+  const { database, activeView, setSorts } = useDatabase();
 
   const updateSort = (updates: Partial<SortCondition>) => {
-    const newSorts = [...database.sorts];
+    const newSorts = [...activeView.sorts];
     newSorts[index] = { ...sort, ...updates };
     setSorts(newSorts);
   };

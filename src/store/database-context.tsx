@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import type { Database, DatabaseItem, Property, PropertyType, FilterCondition, SortCondition, GroupCondition, SelectOption } from '@/types/database';
+import type { Database, DatabaseItem, DatabaseView, Property, PropertyType, FilterCondition, SortCondition, GroupCondition, SelectOption } from '@/types/database';
 import { PROPERTY_COLORS } from '@/types/database';
 import { createImportedDatabase } from '@/data/imported-database';
 
@@ -26,10 +26,48 @@ function deserializeDatabase(json: string): Database {
   });
 }
 
-function ensureColumnWidths(db: Database): Database {
+// Migration function to upgrade old database format to new views format
+function migrateDatabase(db: Database): Database {
+  // Ensure columnWidths exists
   if (!db.columnWidths) {
     db.columnWidths = {};
   }
+
+  // Get default column order from properties
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const legacyColumnOrder = (db as any).columnOrder || ['name', ...db.properties.map(p => p.id)];
+
+  // Migrate to views if not present
+  if (!db.views || db.views.length === 0) {
+    // Create default view from existing root-level settings
+    const defaultView: DatabaseView = {
+      id: crypto.randomUUID(),
+      name: 'All Items',
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      filters: (db as any).filters || [],
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      sorts: (db as any).sorts || [],
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      groupBy: (db as any).groupBy || null,
+      columnOrder: legacyColumnOrder,
+    };
+    db.views = [defaultView];
+    db.activeViewId = defaultView.id;
+  } else {
+    // Migrate existing views that don't have columnOrder
+    db.views = db.views.map(view => {
+      if (!view.columnOrder) {
+        return { ...view, columnOrder: legacyColumnOrder };
+      }
+      return view;
+    });
+  }
+
+  // Ensure activeViewId points to a valid view
+  if (!db.views.find(v => v.id === db.activeViewId)) {
+    db.activeViewId = db.views[0].id;
+  }
+
   return db;
 }
 
@@ -48,7 +86,7 @@ async function loadFromApi(): Promise<Database | null> {
     const res = await fetch(API_URL);
     if (res.ok) {
       const text = await res.text();
-      return ensureColumnWidths(deserializeDatabase(text));
+      return migrateDatabase(deserializeDatabase(text));
     }
   } catch {
     // API not available (production build)
@@ -100,7 +138,14 @@ interface DatabaseContextType {
   reorderColumns: (fromIndex: number, toIndex: number) => void;
   setNameColumnLabel: (label: string) => void;
   setColumnWidth: (columnId: string, width: number) => void;
-  // View operations
+  // View management
+  activeView: DatabaseView;
+  addView: (name?: string) => DatabaseView;
+  deleteView: (id: string) => void;
+  renameView: (id: string, name: string) => void;
+  setActiveView: (id: string) => void;
+  duplicateView: (id: string) => DatabaseView;
+  // Active view filter/sort/group operations
   setFilters: (filters: FilterCondition[]) => void;
   addFilter: (filter: FilterCondition) => void;
   removeFilter: (index: number) => void;
@@ -217,7 +262,11 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     setDatabase(prev => ({
       ...prev,
       properties: [...prev.properties, newProperty],
-      columnOrder: [...prev.columnOrder, newProperty.id],
+      // Add new property to all views' columnOrder
+      views: prev.views.map(view => ({
+        ...view,
+        columnOrder: [...view.columnOrder, newProperty.id],
+      })),
     }));
     return newProperty;
   }, []);
@@ -235,14 +284,18 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     setDatabase(prev => ({
       ...prev,
       properties: prev.properties.filter(prop => prop.id !== id),
-      columnOrder: prev.columnOrder.filter(colId => colId !== id),
       items: prev.items.map(item => {
         const { [id]: _, ...restProperties } = item.properties;
         return { ...item, properties: restProperties };
       }),
-      filters: prev.filters.filter(f => f.propertyId !== id),
-      sorts: prev.sorts.filter(s => s.propertyId !== id),
-      groupBy: prev.groupBy?.propertyId === id ? null : prev.groupBy,
+      // Clean up filters/sorts/groupBy/columnOrder from ALL views
+      views: prev.views.map(view => ({
+        ...view,
+        columnOrder: view.columnOrder.filter(colId => colId !== id),
+        filters: view.filters.filter(f => f.propertyId !== id),
+        sorts: view.sorts.filter(s => s.propertyId !== id),
+        groupBy: view.groupBy?.propertyId === id ? null : view.groupBy,
+      })),
     }));
   }, []);
 
@@ -307,10 +360,16 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
 
   const reorderColumns = useCallback((fromIndex: number, toIndex: number) => {
     setDatabase(prev => {
-      const newOrder = [...prev.columnOrder];
-      const [moved] = newOrder.splice(fromIndex, 1);
-      newOrder.splice(toIndex, 0, moved);
-      return { ...prev, columnOrder: newOrder };
+      return {
+        ...prev,
+        views: prev.views.map(view => {
+          if (view.id !== prev.activeViewId) return view;
+          const newOrder = [...view.columnOrder];
+          const [moved] = newOrder.splice(fromIndex, 1);
+          newOrder.splice(toIndex, 0, moved);
+          return { ...view, columnOrder: newOrder };
+        }),
+      };
     });
   }, []);
 
@@ -339,38 +398,140 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     setDatabase(createImportedDatabase());
   }, []);
 
+  // Get active view (computed)
+  const activeView = database.views.find(v => v.id === database.activeViewId) || database.views[0];
+
+  // View management functions
+  const addView = useCallback((name?: string) => {
+    const viewCount = database.views.length;
+    // Copy columnOrder from active view for new views
+    const currentColumnOrder = activeView.columnOrder;
+    const newView: DatabaseView = {
+      id: crypto.randomUUID(),
+      name: name || `View ${viewCount + 1}`,
+      filters: [],
+      sorts: [],
+      groupBy: null,
+      columnOrder: [...currentColumnOrder],
+    };
+    setDatabase(prev => ({
+      ...prev,
+      views: [...prev.views, newView],
+      activeViewId: newView.id,
+    }));
+    return newView;
+  }, [database.views.length, activeView.columnOrder]);
+
+  const deleteView = useCallback((id: string) => {
+    setDatabase(prev => {
+      // Don't delete if it's the last view
+      if (prev.views.length <= 1) return prev;
+
+      const newViews = prev.views.filter(v => v.id !== id);
+      // If we're deleting the active view, switch to the first remaining view
+      const newActiveViewId = prev.activeViewId === id ? newViews[0].id : prev.activeViewId;
+
+      return {
+        ...prev,
+        views: newViews,
+        activeViewId: newActiveViewId,
+      };
+    });
+  }, []);
+
+  const renameView = useCallback((id: string, name: string) => {
+    setDatabase(prev => ({
+      ...prev,
+      views: prev.views.map(v => v.id === id ? { ...v, name } : v),
+    }));
+  }, []);
+
+  const setActiveView = useCallback((id: string) => {
+    setDatabase(prev => ({ ...prev, activeViewId: id }));
+  }, []);
+
+  const duplicateView = useCallback((id: string) => {
+    const viewToDuplicate = database.views.find(v => v.id === id);
+    if (!viewToDuplicate) return database.views[0];
+
+    const newView: DatabaseView = {
+      id: crypto.randomUUID(),
+      name: `${viewToDuplicate.name} (copy)`,
+      filters: [...viewToDuplicate.filters],
+      sorts: [...viewToDuplicate.sorts],
+      groupBy: viewToDuplicate.groupBy,
+      columnOrder: [...viewToDuplicate.columnOrder],
+    };
+    setDatabase(prev => ({
+      ...prev,
+      views: [...prev.views, newView],
+      activeViewId: newView.id,
+    }));
+    return newView;
+  }, [database.views]);
+
+  // Filter/sort/group operations now operate on the active view
   const setFilters = useCallback((filters: FilterCondition[]) => {
-    setDatabase(prev => ({ ...prev, filters }));
+    setDatabase(prev => ({
+      ...prev,
+      views: prev.views.map(v =>
+        v.id === prev.activeViewId ? { ...v, filters } : v
+      ),
+    }));
   }, []);
 
   const addFilter = useCallback((filter: FilterCondition) => {
-    setDatabase(prev => ({ ...prev, filters: [...prev.filters, filter] }));
+    setDatabase(prev => ({
+      ...prev,
+      views: prev.views.map(v =>
+        v.id === prev.activeViewId ? { ...v, filters: [...v.filters, filter] } : v
+      ),
+    }));
   }, []);
 
   const removeFilter = useCallback((index: number) => {
     setDatabase(prev => ({
       ...prev,
-      filters: prev.filters.filter((_, i) => i !== index),
+      views: prev.views.map(v =>
+        v.id === prev.activeViewId ? { ...v, filters: v.filters.filter((_, i) => i !== index) } : v
+      ),
     }));
   }, []);
 
   const setSorts = useCallback((sorts: SortCondition[]) => {
-    setDatabase(prev => ({ ...prev, sorts }));
+    setDatabase(prev => ({
+      ...prev,
+      views: prev.views.map(v =>
+        v.id === prev.activeViewId ? { ...v, sorts } : v
+      ),
+    }));
   }, []);
 
   const addSort = useCallback((sort: SortCondition) => {
-    setDatabase(prev => ({ ...prev, sorts: [...prev.sorts, sort] }));
+    setDatabase(prev => ({
+      ...prev,
+      views: prev.views.map(v =>
+        v.id === prev.activeViewId ? { ...v, sorts: [...v.sorts, sort] } : v
+      ),
+    }));
   }, []);
 
   const removeSort = useCallback((index: number) => {
     setDatabase(prev => ({
       ...prev,
-      sorts: prev.sorts.filter((_, i) => i !== index),
+      views: prev.views.map(v =>
+        v.id === prev.activeViewId ? { ...v, sorts: v.sorts.filter((_, i) => i !== index) } : v
+      ),
     }));
   }, []);
 
   const setGroupBy = useCallback((group: GroupCondition | null) => {
-    setDatabase(prev => ({ ...prev, groupBy: group }));
+    setDatabase(prev => ({
+      ...prev,
+      views: prev.views.map(v =>
+        v.id === prev.activeViewId ? { ...v, groupBy: group } : v
+      ),
+    }));
   }, []);
 
   const getFilteredAndSortedItems = useCallback(() => {
@@ -382,8 +543,8 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       items = items.filter(item => item.name.toLowerCase().includes(query));
     }
 
-    // Apply filters
-    for (const filter of database.filters) {
+    // Apply filters from active view
+    for (const filter of activeView.filters) {
       const property = database.properties.find(p => p.id === filter.propertyId);
       if (!property) continue;
 
@@ -419,10 +580,10 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       });
     }
 
-    // Apply sorts
-    if (database.sorts.length > 0) {
+    // Apply sorts from active view
+    if (activeView.sorts.length > 0) {
       items.sort((a, b) => {
-        for (const sort of database.sorts) {
+        for (const sort of activeView.sorts) {
           const property = database.properties.find(p => p.id === sort.propertyId);
           if (!property) continue;
 
@@ -457,18 +618,18 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     }
 
     return items;
-  }, [database.items, database.filters, database.sorts, database.properties, searchQuery]);
+  }, [database.items, activeView.filters, activeView.sorts, database.properties, searchQuery]);
 
   const getGroupedItems = useCallback(() => {
     const items = getFilteredAndSortedItems();
     const groups = new Map<string, DatabaseItem[]>();
 
-    if (!database.groupBy) {
+    if (!activeView.groupBy) {
       groups.set('All Items', items);
       return groups;
     }
 
-    const property = database.properties.find(p => p.id === database.groupBy!.propertyId);
+    const property = database.properties.find(p => p.id === activeView.groupBy!.propertyId);
     if (!property) {
       groups.set('All Items', items);
       return groups;
@@ -476,7 +637,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
 
     // Group items
     for (const item of items) {
-      const value = item.properties[database.groupBy.propertyId];
+      const value = item.properties[activeView.groupBy.propertyId];
       let groupKey = 'No Value';
 
       if (property.type === 'select' && property.options) {
@@ -516,7 +677,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     }
 
     return groups;
-  }, [database.groupBy, database.properties, getFilteredAndSortedItems]);
+  }, [activeView.groupBy, database.properties, getFilteredAndSortedItems]);
 
   // Don't render until initial data is loaded to prevent flash of default content
   if (!isLoaded) {
@@ -543,6 +704,12 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         reorderColumns,
         setNameColumnLabel,
         setColumnWidth,
+        activeView,
+        addView,
+        deleteView,
+        renameView,
+        setActiveView,
+        duplicateView,
         setFilters,
         addFilter,
         removeFilter,
