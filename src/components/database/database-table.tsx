@@ -154,22 +154,21 @@ export function DatabaseTable() {
               return (
                 <TableCell
                   key="name"
-                  className="font-medium"
-                  style={{ width: getColumnWidth('name', true), minWidth: getColumnWidth('name', true), maxWidth: getColumnWidth('name', true) }}
+                  className="font-medium column-divider !whitespace-normal"
+                  style={{ width: getColumnWidth('name', true), minWidth: getColumnWidth('name', true), maxWidth: getColumnWidth('name', true), wordBreak: 'break-word' }}
                 >
-                  <div className="flex items-center">
+                  <div className="pl-8">
                     <HoverCard openDelay={300} closeDelay={100}>
                       <HoverCardTrigger asChild>
                         <button
-                          className="text-left hover:underline cursor-pointer truncate"
+                          className="text-left hover:underline cursor-pointer"
                           onClick={() => handleItemClick(item)}
                         >
                           {item.name || 'Untitled'}
                         </button>
                       </HoverCardTrigger>
                       <HoverCardContent className="w-80 max-h-48 overflow-hidden" side="bottom" align="start">
-                        <div className="space-y-2">
-                          <p className="text-sm font-medium">{item.name || 'Untitled'}</p>
+                        <div>
                           {item.content ? (
                             <div
                               className="text-sm text-muted-foreground prose prose-sm max-w-none line-clamp-6 [&>*]:my-1"
@@ -189,6 +188,7 @@ export function DatabaseTable() {
               return (
                 <TableCell
                   key={property.id}
+                  className="column-divider"
                   style={{ width: getColumnWidth(property.id), minWidth: getColumnWidth(property.id), maxWidth: getColumnWidth(property.id) }}
                 >
                   <CellRenderer
@@ -227,7 +227,7 @@ export function DatabaseTable() {
                     return (
                       <TableHead
                         key="name"
-                        className={`bg-muted relative group ${isDragging ? 'opacity-50' : ''} ${isDragOver ? 'border-l-2 border-primary' : ''}`}
+                        className={`bg-muted relative group column-divider ${isDragging ? 'opacity-50' : ''} ${isDragOver ? 'border-l-2 border-primary' : ''}`}
                         style={{ width: getColumnWidth('name', true), minWidth: getColumnWidth('name', true) }}
                         draggable
                         onDragStart={(e) => handleDragStart(e, index)}
@@ -251,7 +251,7 @@ export function DatabaseTable() {
                     return (
                       <TableHead
                         key={property.id}
-                        className={`bg-muted relative group ${isDragging ? 'opacity-50' : ''} ${isDragOver ? 'border-l-2 border-primary' : ''}`}
+                        className={`bg-muted relative group column-divider ${isDragging ? 'opacity-50' : ''} ${isDragOver ? 'border-l-2 border-primary' : ''}`}
                         style={{ width: getColumnWidth(property.id), minWidth: getColumnWidth(property.id) }}
                         draggable
                         onDragStart={(e) => handleDragStart(e, index)}

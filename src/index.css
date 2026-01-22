@@ -280,3 +280,16 @@
   border-top: 1px solid var(--border);
   margin: 1rem 0;
 }
+
+/* Column divider with larger dashes */
+.column-divider {
+  border-right: none;
+  background-image: linear-gradient(
+    to bottom,
+    var(--border) 50%,
+    transparent 50%
+  );
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
+  background-position: right;
+}
