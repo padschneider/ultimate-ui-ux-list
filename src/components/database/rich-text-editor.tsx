@@ -7,6 +7,28 @@ import { Bold, Italic, Strikethrough, List, ListOrdered, Quote, Undo, Redo, Code
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
+import { supabase } from '@/lib/supabase';
+
+async function uploadImage(file: File): Promise<string | null> {
+  const fileExt = file.name.split('.').pop() || 'png';
+  const fileName = `${crypto.randomUUID()}.${fileExt}`;
+  const filePath = `editor/${fileName}`;
+
+  const { error } = await supabase.storage
+    .from('images')
+    .upload(filePath, file);
+
+  if (error) {
+    console.error('Failed to upload image:', error);
+    return null;
+  }
+
+  const { data } = supabase.storage
+    .from('images')
+    .getPublicUrl(filePath);
+
+  return data.publicUrl;
+}
 
 interface RichTextEditorProps {
   content: string;
@@ -60,6 +82,30 @@ export function RichTextEditor({ content, onChange, placeholder = 'Start writing
     editorProps: {
       attributes: {
         class: 'prose prose-sm max-w-none focus:outline-none min-h-[200px] px-4 py-3',
+      },
+      handlePaste: (view, event) => {
+        const items = event.clipboardData?.items;
+        if (!items) return false;
+
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            event.preventDefault();
+            const file = item.getAsFile();
+            if (file) {
+              uploadImage(file).then((url) => {
+                if (url) {
+                  view.dispatch(
+                    view.state.tr.replaceSelectionWith(
+                      view.state.schema.nodes.image.create({ src: url })
+                    )
+                  );
+                }
+              });
+            }
+            return true;
+          }
+        }
+        return false;
       },
     },
   });
