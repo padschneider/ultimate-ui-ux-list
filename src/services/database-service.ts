@@ -62,6 +62,7 @@ export const databaseService = {
       nameColumnLabel: dbTyped.name_column_label ?? 'Name',
       columnWidths: (dbTyped.column_widths ?? {}) as Record<string, number>,
       activeViewId: dbTyped.active_view_id ?? views[0]?.id ?? '',
+      backupGistId: dbTyped.backup_gist_id ?? null,
       properties: properties.map(mapPropertyFromDb),
       items: items.map(mapItemFromDb),
       views: views.map(mapViewFromDb),
@@ -157,13 +158,14 @@ export const databaseService = {
   },
 
   // Database metadata updates
-  async updateDatabaseMeta(id: string, updates: Partial<Pick<Database, 'name' | 'description' | 'nameColumnLabel' | 'columnWidths' | 'activeViewId'>>) {
+  async updateDatabaseMeta(id: string, updates: Partial<Pick<Database, 'name' | 'description' | 'nameColumnLabel' | 'columnWidths' | 'activeViewId' | 'backupGistId'>>) {
     const dbUpdates: Partial<DbDatabase> = {};
     if (updates.name !== undefined) dbUpdates.name = updates.name;
     if (updates.description !== undefined) dbUpdates.description = updates.description;
     if (updates.nameColumnLabel !== undefined) dbUpdates.name_column_label = updates.nameColumnLabel;
     if (updates.columnWidths !== undefined) dbUpdates.column_widths = updates.columnWidths;
     if (updates.activeViewId !== undefined) dbUpdates.active_view_id = updates.activeViewId;
+    if (updates.backupGistId !== undefined) dbUpdates.backup_gist_id = updates.backupGistId;
 
     return supabase.from('databases').update(dbUpdates).eq('id', id);
   },

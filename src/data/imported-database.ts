@@ -1586,5 +1586,6 @@ export function createImportedDatabase(): Database {
     activeViewId: defaultViewId,
     nameColumnLabel: 'Name',
     columnWidths: {},
+    backupGistId: null,
   };
 }

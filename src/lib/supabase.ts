@@ -17,6 +17,7 @@ export interface DbDatabase {
   name_column_label: string | null;
   column_widths: Record<string, number> | null;
   active_view_id: string | null;
+  backup_gist_id: string | null;
   created_at: string;
   updated_at: string;
 }

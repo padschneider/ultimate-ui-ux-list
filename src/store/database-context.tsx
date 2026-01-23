@@ -5,6 +5,7 @@ import { PROPERTY_COLORS } from '@/types/database';
 import { createImportedDatabase } from '@/data/imported-database';
 import { supabase, type DbItem, type DbProperty, type DbView, type DbDatabase } from '@/lib/supabase';
 import { databaseService } from '@/services/database-service';
+import { scheduleBackup, isBackupConfigured, getGistUrl } from '@/services/github-backup';
 
 interface DatabaseContextType {
   database: Database;
@@ -335,6 +336,28 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       supabase.removeChannel(channel);
     };
   }, [databaseId]);
+
+  // Auto-backup to GitHub Gist when database changes
+  useEffect(() => {
+    if (!database || isLoading) return;
+
+    // Schedule a debounced backup
+    scheduleBackup(database);
+  }, [database, isLoading]);
+
+  // Log backup status on mount
+  useEffect(() => {
+    if (isBackupConfigured()) {
+      const gistUrl = database?.backupGistId ? getGistUrl(database.backupGistId) : null;
+      if (gistUrl) {
+        console.log('GitHub backup configured. Gist URL:', gistUrl);
+      } else {
+        console.log('GitHub backup configured. A new gist will be created on first change.');
+      }
+    } else {
+      console.log('GitHub backup not configured. Set VITE_GITHUB_BACKUP_TOKEN to enable.');
+    }
+  }, [database?.backupGistId]);
 
   // Item operations with optimistic updates
   const addItem = useCallback((name = 'Untitled') => {

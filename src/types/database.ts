@@ -56,6 +56,7 @@ export interface Database {
   activeViewId: string;
   nameColumnLabel: string; // Label for the name column (default: 'Name')
   columnWidths: Record<string, number>; // Column ID -> width in pixels
+  backupGistId: string | null; // GitHub Gist ID for automatic backups
 }
 
 export const PROPERTY_COLORS = [
