@@ -507,15 +507,11 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     });
 
     // Persist to Supabase
-    if (databaseId) {
-      setDatabase(prev => {
-        if (!prev) return prev;
-        databaseService.createProperty(databaseId, newProperty, prev.properties.length);
-        // Also update views with new column order
-        prev.views.forEach(view => {
-          databaseService.updateView(view.id, { columnOrder: [...view.columnOrder, newProperty.id] });
-        });
-        return prev;
+    if (databaseId && database) {
+      databaseService.createProperty(databaseId, newProperty, database.properties.length);
+      // Also update views with new column order (use current columnOrder + new property, not the already-updated state)
+      database.views.forEach(view => {
+        databaseService.updateView(view.id, { columnOrder: [...view.columnOrder, newProperty.id] });
       });
     }
 

@@ -47,9 +47,12 @@ export function DatabaseTable() {
   const groupedItems = getGroupedItems();
   const isGrouped = activeView.groupBy !== null;
 
-  // Get ordered columns from columnOrder
+  // Get ordered columns from columnOrder (deduplicated to prevent duplicate key warnings)
   const orderedColumns = useMemo(() => {
+    const seen = new Set<string>();
     return activeView.columnOrder.map(colId => {
+      if (seen.has(colId)) return null; // Skip duplicates
+      seen.add(colId);
       if (colId === 'name') {
         return { id: 'name', type: 'name' as const };
       }

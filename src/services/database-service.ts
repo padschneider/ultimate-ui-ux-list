@@ -22,14 +22,27 @@ function mapItemFromDb(item: DbItem): DatabaseItem {
   };
 }
 
-function mapViewFromDb(view: DbView): DatabaseView {
+function mapViewFromDb(view: DbView): { view: DatabaseView; hadDuplicates: boolean } {
+  const columnOrder = view.column_order ?? [];
+  // Deduplicate columnOrder to fix any corrupted data
+  const seen = new Set<string>();
+  const deduplicatedOrder = columnOrder.filter(colId => {
+    if (seen.has(colId)) return false;
+    seen.add(colId);
+    return true;
+  });
+  const hadDuplicates = deduplicatedOrder.length !== columnOrder.length;
+
   return {
-    id: view.id,
-    name: view.name,
-    filters: (view.filters ?? []) as FilterCondition[],
-    sorts: (view.sorts ?? []) as SortCondition[],
-    groupBy: view.group_by as GroupCondition | null,
-    columnOrder: view.column_order ?? [],
+    view: {
+      id: view.id,
+      name: view.name,
+      filters: (view.filters ?? []) as FilterCondition[],
+      sorts: (view.sorts ?? []) as SortCondition[],
+      groupBy: view.group_by as GroupCondition | null,
+      columnOrder: deduplicatedOrder,
+    },
+    hadDuplicates,
   };
 }
 
@@ -55,6 +68,20 @@ export const databaseService = {
     const items = (itemsRes.data ?? []) as DbItem[];
     const views = (viewsRes.data ?? []) as DbView[];
 
+    // Map views and check for duplicates that need fixing
+    const mappedViews = views.map(mapViewFromDb);
+    const viewsToFix = mappedViews.filter(v => v.hadDuplicates);
+
+    // Persist deduplicated columnOrder for any views that had duplicates
+    if (viewsToFix.length > 0) {
+      console.log(`Fixing ${viewsToFix.length} view(s) with duplicate columnOrder entries`);
+      await Promise.all(
+        viewsToFix.map(({ view }) =>
+          supabase.from('views').update({ column_order: view.columnOrder }).eq('id', view.id)
+        )
+      );
+    }
+
     return {
       id: dbTyped.id,
       name: dbTyped.name,
@@ -65,7 +92,7 @@ export const databaseService = {
       backupGistId: dbTyped.backup_gist_id ?? null,
       properties: properties.map(mapPropertyFromDb),
       items: items.map(mapItemFromDb),
-      views: views.map(mapViewFromDb),
+      views: mappedViews.map(v => v.view),
     };
   },
 
