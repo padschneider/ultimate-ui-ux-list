@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { X, Trash2, Hash, Type, Calendar, CheckSquare, Link, List, ListChecks } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader } from '@/components/ui/sheet';
 import {
@@ -15,7 +15,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { useDatabase } from '@/store/database-context';
 import { RichTextEditor } from './rich-text-editor';
 import { CellRenderer } from './cell-renderer';
@@ -40,32 +39,40 @@ interface ItemSidebarProps {
 export function ItemSidebar({ item, open, onOpenChange }: ItemSidebarProps) {
   const { database, updateItem, updateItemProperty, deleteItem } = useDatabase();
   const [name, setName] = useState(item?.name || '');
+  const displayedItemRef = useRef<DatabaseItem | null>(item);
+
+  // Keep the displayed item until the sheet fully closes
+  if (item) {
+    displayedItemRef.current = item;
+  }
+
+  const displayedItem = displayedItemRef.current;
 
   useEffect(() => {
     setName(item?.name || '');
   }, [item]);
 
-  if (!item) return null;
+  if (!displayedItem) return null;
 
   const handleNameChange = () => {
-    if (name && name !== item.name) {
-      updateItem(item.id, { name });
+    if (name && name !== displayedItem.name) {
+      updateItem(displayedItem.id, { name });
     }
   };
 
   const handleContentChange = (content: string) => {
-    updateItem(item.id, { content });
+    updateItem(displayedItem.id, { content });
   };
 
   const handleDelete = () => {
-    deleteItem(item.id);
+    deleteItem(displayedItem.id);
     onOpenChange(false);
   };
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
-        className="w-full sm:max-w-xl p-0 flex flex-col [&>button]:hidden"
+        className="w-full sm:max-w-xl p-0 gap-0 [&>button]:hidden"
         onOpenAutoFocus={(e) => e.preventDefault()}
       >
         <SheetHeader className="px-6 py-4 border-b flex-shrink-0">
@@ -91,7 +98,7 @@ export function ItemSidebar({ item, open, onOpenChange }: ItemSidebarProps) {
                   <AlertDialogHeader>
                     <AlertDialogTitle>Delete item?</AlertDialogTitle>
                     <AlertDialogDescription>
-                      This will permanently delete "{item.name}". This action cannot be undone.
+                      This will permanently delete "{displayedItem.name}". This action cannot be undone.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
@@ -107,7 +114,7 @@ export function ItemSidebar({ item, open, onOpenChange }: ItemSidebarProps) {
           </div>
         </SheetHeader>
 
-        <ScrollArea className="flex-1">
+        <div className="flex-1 min-h-0 overflow-y-auto">
           <div className="px-6 py-4 space-y-6">
             {/* Properties Section */}
             <div className="space-y-3">
@@ -122,8 +129,8 @@ export function ItemSidebar({ item, open, onOpenChange }: ItemSidebarProps) {
                     <div className="flex-1 min-w-0">
                       <CellRenderer
                         property={property}
-                        value={item.properties[property.id]}
-                        onChange={(value) => updateItemProperty(item.id, property.id, value)}
+                        value={displayedItem.properties[property.id]}
+                        onChange={(value) => updateItemProperty(displayedItem.id, property.id, value)}
                       />
                     </div>
                   </div>
@@ -137,7 +144,7 @@ export function ItemSidebar({ item, open, onOpenChange }: ItemSidebarProps) {
             <div className="space-y-3">
               <h3 className="text-sm font-medium text-muted-foreground">Content</h3>
               <RichTextEditor
-                content={item.content}
+                content={displayedItem.content}
                 onChange={handleContentChange}
                 placeholder="Add notes, details, or any additional information..."
               />
@@ -145,11 +152,11 @@ export function ItemSidebar({ item, open, onOpenChange }: ItemSidebarProps) {
 
             {/* Metadata */}
             <div className="text-xs text-muted-foreground space-y-1">
-              <p>Created: {new Date(item.createdAt).toLocaleString()}</p>
-              <p>Updated: {new Date(item.updatedAt).toLocaleString()}</p>
+              <p>Created: {new Date(displayedItem.createdAt).toLocaleString()}</p>
+              <p>Updated: {new Date(displayedItem.updatedAt).toLocaleString()}</p>
             </div>
           </div>
-        </ScrollArea>
+        </div>
       </SheetContent>
     </Sheet>
   );
