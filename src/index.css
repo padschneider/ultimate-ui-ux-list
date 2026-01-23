@@ -281,6 +281,12 @@
   margin: 1rem 0;
 }
 
+.tiptap a {
+  color: var(--primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* Column divider with larger dashes */
 .column-divider {
   border-right: none;
