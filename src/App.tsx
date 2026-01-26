@@ -1,6 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { DatabaseProvider, useDatabase } from '@/store/database-context';
+import { AuthProvider, useAuth } from '@/store/auth-context';
 import { DatabaseTable } from '@/components/database';
+import { LoginPage } from '@/components/auth/login-page';
+import { Button } from '@/components/ui/button';
+import { LogOut } from 'lucide-react';
 
 function EditableTitle() {
   const { database, setDatabaseName } = useDatabase();
@@ -111,15 +115,28 @@ function EditableDescription() {
 }
 
 function AppContent() {
+  const { signOut } = useAuth();
+
   return (
     <div className="min-h-screen bg-background">
       <div className="w-full py-8 px-4">
         {/* Header */}
-        <div className="mb-6">
-          <div className="mb-2">
-            <EditableTitle />
+        <div className="mb-6 flex items-start justify-between">
+          <div>
+            <div className="mb-2">
+              <EditableTitle />
+            </div>
+            <EditableDescription />
           </div>
-          <EditableDescription />
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={signOut}
+            className="text-muted-foreground"
+          >
+            <LogOut className="h-4 w-4 mr-2" />
+            Sign out
+          </Button>
         </div>
 
         {/* Database Table */}
@@ -129,11 +146,33 @@ function AppContent() {
   );
 }
 
-function App() {
+function AuthenticatedApp() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LoginPage />;
+  }
+
   return (
     <DatabaseProvider>
       <AppContent />
     </DatabaseProvider>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AuthenticatedApp />
+    </AuthProvider>
   );
 }
 
